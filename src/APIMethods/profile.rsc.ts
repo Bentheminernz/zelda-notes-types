@@ -1,4 +1,4 @@
-import { isObject, decodeArray, parseRscMap, requireInRsc, type RscDecoder } from "../rsc.js";
+import { isObject, decodeArray, parseRscMap, requireInRsc, type RscDecoder } from "../rsc/rsc.js";
 import type { TotkProfile, TotkProfileStats, TotkProfileAchievement, TotkUserSettings } from "../types/TotkProfile.js";
 
 const decodeTotkProfileStats: RscDecoder<TotkProfileStats> = (value) => {
