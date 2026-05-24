@@ -18,6 +18,10 @@
     "./rsc": {
       "types": "./dist/rsc/index.d.ts",
       "default": "./dist/rsc/index.js"
+    },
+    "./deployments": {
+      "types": "./dist/deployments/index.d.ts",
+      "default": "./dist/deployments/index.js"
     }
   },
   "keywords": [],
