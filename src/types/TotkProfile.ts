@@ -1,4 +1,4 @@
-/**GET /totk/profile */
+/** / -> /totk/profile */
 export interface TotkProfile {
     achievements: TotkProfileAchievement[];    
     stats: TotkProfileStats;
