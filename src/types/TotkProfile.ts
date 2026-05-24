@@ -15,13 +15,22 @@ export enum TotkProfileAchievementGrade {
 // TODO: Check that this is exhaustive
 export enum TotkProfileAchievementId {
     AncientAbilityUser = "ancient_ability_user",
+    AncientAdventurer = "ancient_adventurer",
+    AdventureKing = "adventure_king",
     CompletionMaster = "completion_master",
     DepthTourist = "depth_tourist",
     DungeonTourist = "dungeon_tourist",
+    FullStomach = "full_stomach",
     HardWorker = "hard_worker",
     KorokScout = "korok_scout",
+    MaterialCollector = "material_collector",
+    Millionaire = "millionaire",
+    MonsterKiller = "monster_killer",
+    Runner = "runner",
     SageAlly = "sage_ally",
     Traveler = "traveler",
+    TreasureHunter = "treasure_hunter",
+    WeaponCollector = "weapon_collector",
 }
 
 // TODO: Check that this is exhaustive
@@ -39,7 +48,6 @@ const ENEMY_IDS = [
     "Enemy_Bokoblin_Boss",
 ] as const;
 
-// TODO: Check that this is exhaustive
 const SPECIAL_POWERS = [
     "UltraHand",
     "AutoBuilder",
@@ -129,4 +137,27 @@ export interface TotkUserSettings {
         voiceLanguage: string;
         isActiveSensorSoundEffect: boolean;
     };
+}
+
+/** / -> /totk/profile -> /totk/profile/achievement/{achievement} */
+export interface TotkProfileAchievementDetailResponse {
+    achievement: TotkProfileAchievementDetail;
+    userProgress: TotkProfileAchievementProgress;
+}
+
+export interface TotkProfileAchievementDetail {
+    achievementId: TotkProfileAchievementId;
+    condition: TotkProfileAchievementCondition;
+    gradeList: Record<TotkProfileAchievementGrade, number>;
+}
+
+// TODO: Check that this is exhaustive
+export enum TotkProfileAchievementCondition {
+    Playtime = "playtime_total",
+}
+
+export interface TotkProfileAchievementProgress {
+    value: number;
+    lastUpdatedAt: string;
+    userAchievements: unknown // TODO: figure out structure of this, likely an array of achievements with timestamps
 }

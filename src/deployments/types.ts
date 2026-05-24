@@ -4,6 +4,8 @@ export interface ZeldaNotesDeployment {
     routes: {
         /** /totk/amiibo */
         getTotkAmiibo: ZeldaNotesDeploymentRoute;
+        /** /totk/profile/achievement/{achievementId} */
+        getTotkAchievementDetail: ZeldaNotesDeploymentRoute;
     },
     actions: {
         /** /totk/amiibo/{id} */

@@ -1,5 +1,5 @@
 import { decodeArray, isObject, parseRscMap, requireInRsc, RscDecoder } from "../rsc";
-import { TotkAmiibo, TotkAmiiboDetailResponse, TotkAmiiboResponse } from "../types/TotkAmiibo";
+import { TotkAmiibo, TotkAmiiboDetailResponse, TotkAmiiboResponse } from "../../types/TotkAmiibo";
 
 const decodeTotkAmiiboItem: RscDecoder<TotkAmiibo> = (value) => {
     if (!isObject(value)) return null;

@@ -64,3 +64,40 @@ export function decodeArray<T>(value: unknown, itemDecoder: RscDecoder<T>): T[] 
     }
     return results;
 }
+
+/** Recursively searches an unknown value down through nested arrays and objects until a decoder succeeds */
+export function deepFind<T>(value: unknown, decoder: RscDecoder<T>): T | null {
+    // 1. try to deocde the value directly (please be the oneeeee)
+    const directResult = decoder(value);
+    if (directResult !== null) return directResult;
+
+    // 2. if not and its an array, look inside the array (some calls have them nested)
+    if (Array.isArray(value)) {
+        for (const item of value) {
+            const result = deepFind(item, decoder);
+            if (result !== null) return result;
+        }
+    }
+
+    // 3. if not and its an object, look inside the object
+    if (isObject(value)) {
+        for (const key in value) {
+            if (Object.prototype.hasOwnProperty.call(value, key)) {
+                const result = deepFind(value[key], decoder);
+                if (result !== null) return result;
+            }
+        }
+    }
+
+    // 4. dang it
+    return null;
+}
+
+/** Searches the entire depth of the RSC map for a value that matches the decoder */
+export function deepFindInRsc<T>(rsc: RscMap, decoder: RscDecoder<T>): T | null {
+    for (const value of rsc.values()) {
+        const result = deepFind(value, decoder);
+        if (result !== null) return result;
+    }
+    return null;
+}
