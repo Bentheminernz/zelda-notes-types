@@ -1,21 +1,10 @@
 import { ZeldaNotesDeployment } from "./types";
 import { createAction, createRoute } from "./utils";
 
-/** As of 2025-05-24 */
+/** As of 2026-05-24 */
 export const LATEST_DEPLOYMENT_ID = "72978481aab8f03268925558c47b325382da17a2";
 
-export function getDeploymentById(deploymentId: string): ZeldaNotesDeployment | null {
-    return ZELDA_NOTES_DEPLOYMENTS[deploymentId] || null;
-}
-
-export function getLatestDeployment(): ZeldaNotesDeployment {
-    const deployment = getDeploymentById(LATEST_DEPLOYMENT_ID);
-    if (!deployment) {
-        throw new Error(`Latest deployment with ID ${LATEST_DEPLOYMENT_ID} not found.`);
-    }
-    return deployment;
-}
-
+/** A record of all known Zelda Notes deployments, dated from 2026-05-24 onwards. */
 export const ZELDA_NOTES_DEPLOYMENTS: Record<string, ZeldaNotesDeployment> = {
     "72978481aab8f03268925558c47b325382da17a2": {
         deploymentId: "72978481aab8f03268925558c47b325382da17a2",

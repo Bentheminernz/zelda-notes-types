@@ -1,3 +1,4 @@
+/** Represents a Zelda Notes deployment with its unique ID and associated routes and actions. */
 export interface ZeldaNotesDeployment {
     deploymentId: string;
     routes: {
@@ -10,12 +11,15 @@ export interface ZeldaNotesDeployment {
     }
 }
 
+/** Represents a route within a Zelda Notes deployment, with a function to generate its state tree. */
 export interface ZeldaNotesDeploymentRoute {
     stateTree: (params?: Record<string, string | number>) => string;
 }
 
+/** A path segment can be a static string or a dynamic parameter with a placeholder value. */
 export type PathSegment = string | { param: string; placeholder: string };
 
+/** Represents an action within a Zelda Notes deployment, which includes an action ID and a function to generate its state tree. */
 export interface ZeldaNotesDeploymentAction {
     action: string;
     stateTree: (params?: Record<string, string | number>) => string;
