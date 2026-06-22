@@ -9,13 +9,14 @@ export const ZELDA_NOTES_DEPLOYMENTS: Record<string, ZeldaNotesDeployment> = {
     "72978481aab8f03268925558c47b325382da17a2": {
         deploymentId: "72978481aab8f03268925558c47b325382da17a2",
         routes: {
-            getTotkAmiibo: createRoute(["totk", "amiibo"]),
+            getTotkAmiibo: createRoute(["totk"]),
             getTotkAchievementDetail: createRoute([
                 "totk",
                 "profile",
                 "achievement",
                 { param: "achievementId", placeholder: "DYNAMIC_ACHIEVEMENT_ID" }
-            ])
+            ]),
+            getTotkPlayReport: createRoute(["totk", "play-report"])
         },
         actions: {
             getTotkAmiiboDetail: createAction(

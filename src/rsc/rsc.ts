@@ -11,16 +11,17 @@ export function parseRscMap(raw: string): RscMap {
     const result = new Map<string, unknown>();
 
     for (const line of raw.split("\n")) {
-        const colonIndex = line.indexOf(":");
-        if (colonIndex === -1) continue;
+        let colonIndex = line.indexOf(":");
+        while (colonIndex !== -1) {
+            const key = line.slice(0, colonIndex);
+            const value = line.slice(colonIndex + 1);
 
-        const key = line.slice(0, colonIndex);
-        const value = line.slice(colonIndex + 1);
-
-        try {
-            result.set(key, JSON.parse(value));
-        } catch {
-            // skip lines that aren't valid JSON (we don't want you!!!)
+            try {
+                result.set(key, JSON.parse(value));
+                break;
+            } catch {
+                colonIndex = line.indexOf(":", colonIndex + 1);
+            }
         }
     }
 
