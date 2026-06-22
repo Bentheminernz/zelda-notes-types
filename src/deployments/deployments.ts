@@ -23,6 +23,10 @@ export const ZELDA_NOTES_DEPLOYMENTS: Record<string, ZeldaNotesDeployment> = {
             getTotkAmiiboDetail: createAction(
                 "6066b5d360aec3ac8795813b8733eae25fe4ec08d2", 
                 ["totk", "amiibo", { param: "id", placeholder: "DYNAMIC_ID" }]
+            ),
+            sendTotkSchemaStoneToConsole: createAction(
+                "40da0e5e657474f67acf66e54a644abb27bc411a2b",
+                ["totk", "schema-stones", "my", { param: "id", placeholder: "DYNAMIC_ID" }]
             )
         }
     }

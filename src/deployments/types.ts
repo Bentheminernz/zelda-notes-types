@@ -14,6 +14,8 @@ export interface ZeldaNotesDeployment {
     actions: {
         /** /totk/amiibo/{id} */
         getTotkAmiiboDetail: ZeldaNotesDeploymentAction;
+        /** /totk/schema-stones/my/{id} */
+        sendTotkSchemaStoneToConsole: ZeldaNotesDeploymentAction;
     }
 }
 
