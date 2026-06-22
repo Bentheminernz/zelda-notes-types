@@ -8,6 +8,8 @@ export interface ZeldaNotesDeployment {
         getTotkAchievementDetail: ZeldaNotesDeploymentRoute;
         /** /totk/play-report */
         getTotkPlayReport: ZeldaNotesDeploymentRoute;
+        /** /totk/schema-stones/my */
+        getTotkSchemaStones: ZeldaNotesDeploymentRoute;
     },
     actions: {
         /** /totk/amiibo/{id} */

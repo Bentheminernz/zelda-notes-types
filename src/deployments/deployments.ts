@@ -16,7 +16,8 @@ export const ZELDA_NOTES_DEPLOYMENTS: Record<string, ZeldaNotesDeployment> = {
                 "achievement",
                 { param: "achievementId", placeholder: "DYNAMIC_ACHIEVEMENT_ID" }
             ]),
-            getTotkPlayReport: createRoute(["totk", "play-report"])
+            getTotkPlayReport: createRoute(["totk", "play-report"]),
+            getTotkSchemaStones: createRoute(["totk"])
         },
         actions: {
             getTotkAmiiboDetail: createAction(
