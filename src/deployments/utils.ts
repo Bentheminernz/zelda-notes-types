@@ -1,4 +1,4 @@
-import { LATEST_DEPLOYMENT_ID, ZELDA_NOTES_DEPLOYMENTS } from "./deployments";
+import { LATEST_DEPLOYMENT_ID, ZELDA_NOTES_DEPLOYMENTS, WEBSERVICE_BASE_URL } from "./deployments";
 import { PathSegment, ZeldaNotesDeployment, ZeldaNotesDeploymentAction, ZeldaNotesDeploymentRoute } from "./types";
 
 type CompiledSegment = string | { param: string; value: string | number };
@@ -36,7 +36,10 @@ function compileNextStateTree(segments: CompiledSegment[]): string {
  * @param segments An array of path segments, where each segment is either a string or an object with a `param` name and a `placeholder` value for dynamic segments.
  * @returns A ZeldaNotesDeploymentRoute with a stateTree function that generates the correct Next.js state tree string when given parameter values.
  */
-export function createRoute(segments: PathSegment[]): ZeldaNotesDeploymentRoute {
+export function createRoute(
+    segments: PathSegment[],
+    apiSegments?: PathSegment[]
+): ZeldaNotesDeploymentRoute {
     return {
         stateTree: (params) => {
             const resolved = segments.map(seg => {
@@ -47,6 +50,17 @@ export function createRoute(segments: PathSegment[]): ZeldaNotesDeploymentRoute 
                 return seg;
             });
             return compileNextStateTree(resolved);
+        },
+        buildUrl: (params, includeBaseURL = false) => {
+            const parts = (apiSegments ?? segments).map(seg => {
+                if (typeof seg === 'object') {
+                    const value = params?.[seg.param] ?? seg.placeholder;
+                    return value;
+                }
+                return seg;
+            });
+            const url = `${WEBSERVICE_BASE_URL}/${parts.join("/")}`;
+            return includeBaseURL ? url : url.replace(WEBSERVICE_BASE_URL, "");
         }
     };
 }
@@ -59,7 +73,8 @@ export function createRoute(segments: PathSegment[]): ZeldaNotesDeploymentRoute 
 export function createAction(actionId: string, segments: PathSegment[]): ZeldaNotesDeploymentAction {
     return {
         action: actionId,
-        stateTree: createRoute(segments).stateTree
+        stateTree: createRoute(segments).stateTree,
+        buildUrl: createRoute(segments).buildUrl
     };
 }
 

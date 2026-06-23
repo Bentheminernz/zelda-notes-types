@@ -1,6 +1,17 @@
-export { isObject, parseRscMap, findInRsc, requireInRsc, findAllInRsc, decodeArray } from "./rsc.js";
-export type { RscMap, RscDecoder } from "./rsc.js";
-export { decodeTotkProfileRsc, decodeTotkProfileAchievementDetailRsc } from "./APIMethods/TotkProfile.rsc.js";
-export { decodeTotkAmiiboRsc, decodeTotkAmiiboResponseRsc } from "./APIMethods/TotkAmiibo.rsc.js";
-export { decodeTotkPlayReportRsc } from "./APIMethods/TotkPlayReport.rsc.js";
-export { decodeTotkSchemaStonesRsc } from "./APIMethods/TotkSchemaStones.rsc.js";
+import { decodeTotkProfileRsc, decodeTotkProfileAchievementDetailRsc } from "./APIMethods/TotkProfile.rsc.js";
+import { decodeTotkAmiiboRsc, decodeTotkAmiiboResponseRsc } from "./APIMethods/TotkAmiibo.rsc.js";
+import { decodeTotkPlayReportRsc } from "./APIMethods/TotkPlayReport.rsc.js";
+import { decodeTotkSchemaStonesRsc } from "./APIMethods/TotkSchemaStones.rsc.js";
+import { decodeTotkItemBoxRsc } from "./APIMethods/TotkItemBox.rsc.js";
+import { decodeTotkVoiceMemoriesRsc } from "./APIMethods/TotkVoiceMemories.rsc.js";
+
+export const TotkRsc = {
+    decodeProfile: decodeTotkProfileRsc,
+    decodeSpecificAmiibo: decodeTotkAmiiboRsc,
+    decodeAmiiboResponse: decodeTotkAmiiboResponseRsc,
+    decodeProfileAchievementDetail: decodeTotkProfileAchievementDetailRsc,
+    decodePlayReport: decodeTotkPlayReportRsc,
+    decodeSchemaStones: decodeTotkSchemaStonesRsc,
+    decodeItemBox: decodeTotkItemBoxRsc,
+    decodeVoiceMemories: decodeTotkVoiceMemoriesRsc,
+};

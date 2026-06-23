@@ -1,6 +1,7 @@
 /** Represents a Zelda Notes deployment with its unique ID and associated routes and actions. */
 export interface ZeldaNotesDeployment {
     deploymentId: string;
+    deploymentDate: string;
     routes: {
         /** /totk/amiibo */
         getTotkAmiibo: ZeldaNotesDeploymentRoute;
@@ -10,18 +11,25 @@ export interface ZeldaNotesDeployment {
         getTotkPlayReport: ZeldaNotesDeploymentRoute;
         /** /totk/schema-stones/my */
         getTotkSchemaStones: ZeldaNotesDeploymentRoute;
+        /** /totk/item-exchange/boxes/my */
+        getTotkItemExchangeBoxes: ZeldaNotesDeploymentRoute;
+        /** /totk/voice-memory */
+        getTotkVoiceMemories: ZeldaNotesDeploymentRoute;
     },
     actions: {
         /** /totk/amiibo/{id} */
         getTotkAmiiboDetail: ZeldaNotesDeploymentAction;
         /** /totk/schema-stones/my/{id} */
         sendTotkSchemaStoneToConsole: ZeldaNotesDeploymentAction;
+        /** /totk/schema-stones/my */
+        favouriteTotkSchemaStone: ZeldaNotesDeploymentAction;
     }
 }
 
 /** Represents a route within a Zelda Notes deployment, with a function to generate its state tree. */
 export interface ZeldaNotesDeploymentRoute {
     stateTree: (params?: Record<string, string | number>) => string;
+    buildUrl: (params?: Record<string, string>, includeBaseURL?: boolean) => string;
 }
 
 /** A path segment can be a static string or a dynamic parameter with a placeholder value. */
@@ -31,4 +39,5 @@ export type PathSegment = string | { param: string; placeholder: string };
 export interface ZeldaNotesDeploymentAction {
     action: string;
     stateTree: (params?: Record<string, string | number>) => string;
+    buildUrl: (params?: Record<string, string>, includeBaseURL?: boolean) => string;
 }
