@@ -15,6 +15,8 @@ export interface ZeldaNotesDeployment {
         getTotkItemExchangeBoxes: ZeldaNotesDeploymentRoute;
         /** /totk/voice-memory */
         getTotkVoiceMemories: ZeldaNotesDeploymentRoute;
+        /** /botw/profile */
+        getBotwProfile: ZeldaNotesDeploymentRoute;
     },
     actions: {
         /** /totk/amiibo/{id} */

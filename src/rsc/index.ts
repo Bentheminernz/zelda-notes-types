@@ -5,6 +5,12 @@ import { decodeTotkSchemaStonesRsc } from "./APIMethods/TotkSchemaStones.rsc.js"
 import { decodeTotkItemBoxRsc } from "./APIMethods/TotkItemBox.rsc.js";
 import { decodeTotkVoiceMemoriesRsc } from "./APIMethods/TotkVoiceMemories.rsc.js";
 
+import { decodeBotwProfileRsc } from "./APIMethods/BotwProfile.rsc.js";
+
+export const BotwRsc = {
+    decodeProfile: decodeBotwProfileRsc,
+};
+
 export const TotkRsc = {
     decodeProfile: decodeTotkProfileRsc,
     decodeSpecificAmiibo: decodeTotkAmiiboRsc,

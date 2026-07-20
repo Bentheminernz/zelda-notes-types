@@ -23,6 +23,7 @@ export const ZELDA_NOTES_DEPLOYMENTS: Record<string, ZeldaNotesDeployment> = {
             getTotkSchemaStones: createRoute(["totk"], ["totk", "schema-stones", "my"]),
             getTotkItemExchangeBoxes: createRoute(["totk"], ["totk", "item-exchange", "boxes", "my"]),
             getTotkVoiceMemories: createRoute(["totk"], ["totk", "voice-memory"]),
+            getBotwProfile: createRoute(["botw", "profile"])
         },
         actions: {
             getTotkAmiiboDetail: createAction(

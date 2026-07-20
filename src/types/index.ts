@@ -4,3 +4,5 @@ export * from "./TotkPlayReport.js";
 export * from "./TotkSchemaStones.js";
 export * from "./TotkItemBox.js";
 export * from "./TotkVoiceMemories.js";
+
+export * from "./BotwProfile.js";

@@ -92,7 +92,7 @@ const SAGE_SKILLS = [
     "Zonau",
 ] as const;
 
-export type EnemyId = typeof ENEMY_IDS[number];
+export type TotkEnemyId = typeof ENEMY_IDS[number];
 export type SpecialPower = typeof SPECIAL_POWERS[number];
 export type SageSkill = typeof SAGE_SKILLS[number];
 
@@ -108,7 +108,7 @@ export interface TotkProfileStats {
     challengeClearCount: number;
     deathTimes: number;
     deathTimesByReason: unknown; // TODO: figure out structure of this
-    defeatedEnemies: Partial<Record<EnemyId, { total: number }>>;
+    defeatedEnemies: Partial<Record<TotkEnemyId, { total: number }>>;
     defeatTotal: number;
     usedWeapons: unknown; // TODO: figure out structure of this
     specialPowerCount: Partial<Record<SpecialPower, number>>;
