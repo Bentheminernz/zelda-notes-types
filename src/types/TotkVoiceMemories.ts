@@ -1,9 +1,9 @@
-interface VoiceMemoryData {
+interface TotkVoiceMemoryData {
   achievedTexts: {
     [key: string]: string;
   };
 }
 
 export type {
-    VoiceMemoryData,
+    TotkVoiceMemoryData,
 }
