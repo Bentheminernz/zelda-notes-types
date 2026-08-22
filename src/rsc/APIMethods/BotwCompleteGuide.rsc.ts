@@ -13,7 +13,7 @@ import {
     type RscMap,
 } from "../rsc.js";
 
-const decodeCreatePorterSessionResponse: RscDecoder<BotwCreatePorterSessionResponse> = (value) => {
+const decodePorterSessionResponse: RscDecoder<BotwCreatePorterSessionResponse> = (value) => {
     if (!isObject(value)) return null;
     if (value.isSuccess !== true) return null;
     if (value.data !== "$undefined") return null;
@@ -24,9 +24,9 @@ const decodeCreatePorterSessionResponse: RscDecoder<BotwCreatePorterSessionRespo
     };
 };
 
-export function decodeBotwCreatePorterSessionRsc(raw: string): BotwCreatePorterSessionResponse {
+export function decodeBotwPorterSessionRsc(raw: string): BotwCreatePorterSessionResponse {
     const rsc = parseRscMap(raw);
-    const result = findInRsc(rsc, decodeCreatePorterSessionResponse);
+    const result = findInRsc(rsc, decodePorterSessionResponse);
     if (!result) throw new Error("Failed to decode BotwCreatePorterSessionResponse");
 
     return result;

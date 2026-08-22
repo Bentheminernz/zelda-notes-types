@@ -8,18 +8,18 @@ import { decodeTotkVoiceMemoriesRsc } from "./APIMethods/TotkVoiceMemories.rsc.j
 import { decodeBotwProfileRsc } from "./APIMethods/BotwProfile.rsc.js";
 import {
     decodeBotwCompleteGuideRsc,
-    decodeBotwCreatePorterSessionRsc,
+    decodeBotwPorterSessionRsc,
 } from "./APIMethods/BotwCompleteGuide.rsc.js";
 
 export {
     decodeBotwCompleteGuideRsc,
-    decodeBotwCreatePorterSessionRsc,
+    decodeBotwPorterSessionRsc,
 } from "./APIMethods/BotwCompleteGuide.rsc.js";
 
 export const BotwRsc = {
     decodeProfile: decodeBotwProfileRsc,
     decodeCompleteGuide: decodeBotwCompleteGuideRsc,
-    decodeCreatePorterSession: decodeBotwCreatePorterSessionRsc,
+    decodeBotwPorterSession: decodeBotwPorterSessionRsc,
 };
 
 export const TotkRsc = {

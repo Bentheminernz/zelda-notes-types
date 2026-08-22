@@ -29,6 +29,8 @@ export interface ZeldaNotesDeployment {
     favouriteTotkSchemaStone: ZeldaNotesDeploymentAction;
     /** /botw/complete-guide */
     createBotwPorterSession: ZeldaNotesDeploymentAction;
+    /** /botw/complete-guide */
+    acknowledgeBotwPorterSession: ZeldaNotesDeploymentAction;
   }
 }
 

@@ -42,6 +42,10 @@ export const ZELDA_NOTES_DEPLOYMENTS: Record<string, ZeldaNotesDeployment> = {
       createBotwPorterSession: createAction(
         "70133dd2eb7d5126fda8aa9c8ff56d5a0376deadba",
         ["botw", "complete-guide"]
+      ),
+      acknowledgeBotwPorterSession: createAction(
+        "400d043452ef637b91e45e5861062b9677aa6fbf22",
+        ["botw", "complete-guide"]
       )
     }
   }

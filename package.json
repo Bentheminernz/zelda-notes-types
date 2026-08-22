@@ -22,6 +22,10 @@
     "./deployments": {
       "types": "./dist/deployments/index.d.ts",
       "default": "./dist/deployments/index.js"
+    },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "default": "./dist/utils/index.js"
     }
   },
   "keywords": [],
