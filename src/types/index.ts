@@ -6,3 +6,4 @@ export * from "./TotkItemBox.js";
 export * from "./TotkVoiceMemories.js";
 
 export * from "./BotwProfile.js";
+export * from "./BotwCompleteGuide.js";

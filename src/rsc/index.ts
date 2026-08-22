@@ -6,9 +6,20 @@ import { decodeTotkItemBoxRsc } from "./APIMethods/TotkItemBox.rsc.js";
 import { decodeTotkVoiceMemoriesRsc } from "./APIMethods/TotkVoiceMemories.rsc.js";
 
 import { decodeBotwProfileRsc } from "./APIMethods/BotwProfile.rsc.js";
+import {
+    decodeBotwCompleteGuideRsc,
+    decodeBotwCreatePorterSessionRsc,
+} from "./APIMethods/BotwCompleteGuide.rsc.js";
+
+export {
+    decodeBotwCompleteGuideRsc,
+    decodeBotwCreatePorterSessionRsc,
+} from "./APIMethods/BotwCompleteGuide.rsc.js";
 
 export const BotwRsc = {
     decodeProfile: decodeBotwProfileRsc,
+    decodeCompleteGuide: decodeBotwCompleteGuideRsc,
+    decodeCreatePorterSession: decodeBotwCreatePorterSessionRsc,
 };
 
 export const TotkRsc = {

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "proxyman": {
+      "command": ["/Applications/Proxyman.app/Contents/MacOS/mcp-server"],
+      "type": "local",
+      "enabled": true
+    }
+  }
+}

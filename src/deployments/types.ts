@@ -1,31 +1,35 @@
 /** Represents a Zelda Notes deployment with its unique ID and associated routes and actions. */
 export interface ZeldaNotesDeployment {
-    deploymentId: string;
-    deploymentDate: string;
-    routes: {
-        /** /totk/amiibo */
-        getTotkAmiibo: ZeldaNotesDeploymentRoute;
-        /** /totk/profile/achievement/{achievementId} */
-        getTotkAchievementDetail: ZeldaNotesDeploymentRoute;
-        /** /totk/play-report */
-        getTotkPlayReport: ZeldaNotesDeploymentRoute;
-        /** /totk/schema-stones/my */
-        getTotkSchemaStones: ZeldaNotesDeploymentRoute;
-        /** /totk/item-exchange/boxes/my */
-        getTotkItemExchangeBoxes: ZeldaNotesDeploymentRoute;
-        /** /totk/voice-memory */
-        getTotkVoiceMemories: ZeldaNotesDeploymentRoute;
-        /** /botw/profile */
-        getBotwProfile: ZeldaNotesDeploymentRoute;
-    },
-    actions: {
-        /** /totk/amiibo/{id} */
-        getTotkAmiiboDetail: ZeldaNotesDeploymentAction;
-        /** /totk/schema-stones/my/{id} */
-        sendTotkSchemaStoneToConsole: ZeldaNotesDeploymentAction;
-        /** /totk/schema-stones/my */
-        favouriteTotkSchemaStone: ZeldaNotesDeploymentAction;
-    }
+  deploymentId: string;
+  deploymentDate: string;
+  routes: {
+    /** /totk/amiibo */
+    getTotkAmiibo: ZeldaNotesDeploymentRoute;
+    /** /totk/profile/achievement/{achievementId} */
+    getTotkAchievementDetail: ZeldaNotesDeploymentRoute;
+    /** /totk/play-report */
+    getTotkPlayReport: ZeldaNotesDeploymentRoute;
+    /** /totk/schema-stones/my */
+    getTotkSchemaStones: ZeldaNotesDeploymentRoute;
+    /** /totk/item-exchange/boxes/my */
+    getTotkItemExchangeBoxes: ZeldaNotesDeploymentRoute;
+    /** /totk/voice-memory */
+    getTotkVoiceMemories: ZeldaNotesDeploymentRoute;
+    /** /botw/profile */
+    getBotwProfile: ZeldaNotesDeploymentRoute;
+    /** /botw/complete-guide */
+    getBotwCompleteGuide: ZeldaNotesDeploymentRoute;
+  },
+  actions: {
+    /** /totk/amiibo/{id} */
+    getTotkAmiiboDetail: ZeldaNotesDeploymentAction;
+    /** /totk/schema-stones/my/{id} */
+    sendTotkSchemaStoneToConsole: ZeldaNotesDeploymentAction;
+    /** /totk/schema-stones/my */
+    favouriteTotkSchemaStone: ZeldaNotesDeploymentAction;
+    /** /botw/complete-guide */
+    createBotwPorterSession: ZeldaNotesDeploymentAction;
+  }
 }
 
 /** Represents a route within a Zelda Notes deployment, with a function to generate its state tree. */

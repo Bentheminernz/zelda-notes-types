@@ -1,13 +1,14 @@
 export type RscMap = Map<string, unknown>;
 export type RscDecoder<T> = (value: unknown) => T | null;
+export type RscInput = string | ArrayBuffer | Uint8Array;
 
 /** Checks if an object is a non-null object (not an array) */
 export function isObject(value: unknown): value is Record<string, unknown> {
     return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-/** Checks if an object has a specific property */
-export function parseRscMap(raw: string): RscMap {
+/** Parses JSON records from a text RSC payload. */
+function parseTextRscMap(raw: string): RscMap {
     const result = new Map<string, unknown>();
 
     for (const line of raw.split("\n")) {
@@ -26,6 +27,58 @@ export function parseRscMap(raw: string): RscMap {
     }
 
     return result;
+}
+
+/** Parses JSON and length-prefixed Uint8Array records from a binary React Flight payload. */
+function parseBinaryRscMap(raw: ArrayBuffer | Uint8Array): RscMap {
+    const bytes = raw instanceof Uint8Array ? raw : new Uint8Array(raw);
+    const decoder = new TextDecoder();
+    const result = new Map<string, unknown>();
+    let offset = 0;
+
+    while (offset < bytes.length) {
+        const colonIndex = bytes.indexOf(58, offset);
+        if (colonIndex === -1) break;
+
+        const key = decoder.decode(bytes.subarray(offset, colonIndex));
+        const valueOffset = colonIndex + 1;
+
+        if (bytes[valueOffset] === 111) {
+            const commaIndex = bytes.indexOf(44, valueOffset + 1);
+            if (commaIndex === -1) throw new Error(`Malformed binary RSC record ${key}`);
+
+            const lengthHex = decoder.decode(bytes.subarray(valueOffset + 1, commaIndex));
+            if (!/^[0-9a-f]+$/i.test(lengthHex)) throw new Error(`Invalid binary RSC record length for ${key}`);
+
+            const length = Number.parseInt(lengthHex, 16);
+            const dataOffset = commaIndex + 1;
+            const dataEnd = dataOffset + length;
+            if (dataEnd > bytes.length) throw new Error(`Truncated binary RSC record ${key}`);
+
+            result.set(key, bytes.slice(dataOffset, dataEnd));
+            offset = dataEnd + (bytes[dataEnd] === 10 ? 1 : 0);
+            continue;
+        }
+
+        const newlineIndex = bytes.indexOf(10, valueOffset);
+        const valueEnd = newlineIndex === -1 ? bytes.length : newlineIndex;
+        const value = decoder.decode(bytes.subarray(valueOffset, valueEnd));
+
+        try {
+            result.set(key, JSON.parse(value));
+        } catch {
+            // Ignore unsupported Flight record types while retaining records this package can decode.
+        }
+
+        offset = newlineIndex === -1 ? bytes.length : newlineIndex + 1;
+    }
+
+    return result;
+}
+
+/** Parses an RSC payload into its keyed React Flight records. */
+export function parseRscMap(raw: RscInput): RscMap {
+    return typeof raw === "string" ? parseTextRscMap(raw) : parseBinaryRscMap(raw);
 }
 
 /** Searches the RSC map for a value that can be decoded by the provided decoder, return first success */
