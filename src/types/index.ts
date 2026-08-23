@@ -7,3 +7,4 @@ export * from "./TotkVoiceMemories.js";
 
 export * from "./BotwProfile.js";
 export * from "./BotwCompleteGuide.js";
+export * from "./ContinuousConnection.js"

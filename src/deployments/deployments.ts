@@ -1,13 +1,54 @@
 import { ZeldaNotesDeployment } from "./types";
 import { createAction, createRoute } from "./utils";
 
-/** As of 2026-05-24 */
-export const LATEST_DEPLOYMENT_ID = "72978481aab8f03268925558c47b325382da17a2";
+/** As of 2026-08-03 */
+export const LATEST_DEPLOYMENT_ID = "783666f6880ab3979bdc7b15f8ad24f544e472e5";
 
 export const WEBSERVICE_BASE_URL = "https://api.lp1.87abc152.srv.nintendo.net";
 
 /** A record of all known Zelda Notes deployments, dated from 2026-05-24 onwards. */
 export const ZELDA_NOTES_DEPLOYMENTS: Record<string, ZeldaNotesDeployment> = {
+  "783666f6880ab3979bdc7b15f8ad24f544e472e5": {
+    deploymentId: "783666f6880ab3979bdc7b15f8ad24f544e472e5",
+    deploymentDate: "2026-08-03T05:47:24Z",
+    routes: {
+      getTotkAmiibo: createRoute(["totk"], ["totk", "amiibo"]),
+      getTotkAchievementDetail: createRoute([
+        "totk",
+        "profile",
+        "achievement",
+        { param: "achievementId", placeholder: "DYNAMIC_ACHIEVEMENT_ID" }
+      ]),
+      getTotkPlayReport: createRoute(["totk", "play-report"]),
+      getTotkSchemaStones: createRoute(["totk"], ["totk", "schema-stones", "my"]),
+      getTotkItemExchangeBoxes: createRoute(["totk"], ["totk", "item-exchange", "boxes", "my"]),
+      getTotkVoiceMemories: createRoute(["totk"], ["totk", "voice-memory"]),
+      getBotwProfile: createRoute(["botw", "profile"]),
+      getBotwCompleteGuide: createRoute(["botw"], ["botw", "complete-guide"])
+    },
+    actions: {
+      getTotkAmiiboDetail: createAction(
+        "6066b5d360aec3ac8795813b8733eae25fe4ec08d2",
+        ["totk", "amiibo", { param: "id", placeholder: "DYNAMIC_ID" }]
+      ),
+      sendTotkSchemaStoneToConsole: createAction(
+        "40da0e5e657474f67acf66e54a644abb27bc411a2b",
+        ["totk", "schema-stones", "my", { param: "id", placeholder: "DYNAMIC_ID" }]
+      ),
+      favouriteTotkSchemaStone: createAction(
+        "403395f6beecdcd64f875f062d85bc3bcf8fda828a",
+        ["totk", "schema-stones", "my"]
+      ),
+      createBotwPorterSession: createAction(
+        "70133dd2eb7d5126fda8aa9c8ff56d5a0376deadba",
+        ["botw", "complete-guide"]
+      ),
+      acknowledgeBotwPorterSession: createAction(
+        "400d043452ef637b91e45e5861062b9677aa6fbf22",
+        ["botw", "complete-guide"]
+      )
+    }
+  },
   "72978481aab8f03268925558c47b325382da17a2": {
     deploymentId: "72978481aab8f03268925558c47b325382da17a2",
     deploymentDate: "2026-05-20T01:12:13Z",
@@ -39,6 +80,7 @@ export const ZELDA_NOTES_DEPLOYMENTS: Record<string, ZeldaNotesDeployment> = {
         "403395f6beecdcd64f875f062d85bc3bcf8fda828a",
         ["totk", "schema-stones", "my"]
       ),
+      // The 2 below are from 783666f6880ab3979bdc7b15f8ad24f544e472e5
       createBotwPorterSession: createAction(
         "70133dd2eb7d5126fda8aa9c8ff56d5a0376deadba",
         ["botw", "complete-guide"]

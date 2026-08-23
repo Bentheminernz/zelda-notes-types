@@ -15,13 +15,24 @@ import {
 
 const decodePorterSessionResponse: RscDecoder<BotwCreatePorterSessionResponse> = (value) => {
     if (!isObject(value)) return null;
-    if (value.isSuccess !== true) return null;
     if (value.data !== "$undefined") return null;
 
-    return {
-        isSuccess: true,
-        data: "$undefined",
-    };
+    if (value.isSuccess === true) {
+        return {
+            isSuccess: true,
+            data: "$undefined",
+        };
+    }
+
+    if (value.isSuccess === false && typeof value.code === "string") {
+        return {
+            isSuccess: false,
+            code: value.code,
+            data: "$undefined",
+        };
+    }
+
+    return null;
 };
 
 export function decodeBotwPorterSessionRsc(raw: string): BotwCreatePorterSessionResponse {
@@ -80,7 +91,6 @@ function decodeCompleteGuideFlags(rsc: RscMap, value: unknown): BotwCompleteGuid
     };
 }
 
-/** Decodes the initial completion flags embedded in the BOTW Complete Guide Flight response. */
 export function decodeBotwCompleteGuideRsc(raw: RscInput): BotwCompleteGuide {
     const rsc = parseRscMap(raw);
     const result = deepFindInRsc(rsc, (value) => {

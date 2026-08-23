@@ -1,5 +1,15 @@
-export interface BotwCreatePorterSessionResponse {
+export type BotwCreatePorterSessionResponse =
+    | BotwCreatePorterSessionSuccessResponse
+    | BotwCreatePorterSessionErrorResponse;
+
+export interface BotwCreatePorterSessionSuccessResponse {
     isSuccess: true;
+    data: "$undefined";
+}
+
+export interface BotwCreatePorterSessionErrorResponse {
+    isSuccess: false;
+    code: string;
     data: "$undefined";
 }
 
