@@ -47,6 +47,9 @@ export const ZELDA_NOTES_DEPLOYMENTS: Record<string, ZeldaNotesDeployment> = {
         "400d043452ef637b91e45e5861062b9677aa6fbf22",
         ["botw", "complete-guide"]
       )
+      // Actions im unsure about
+      // 604c7b3181c5e3d9a2957cc7c3b4107f4160cd5bc7 - /complete-guide - Something to do with a voice navigation
+      // 780b495f4eed286a74f5233c201312ee8fe324aafd - /complete-guide - Something to do with voice memory
     }
   },
   "72978481aab8f03268925558c47b325382da17a2": {

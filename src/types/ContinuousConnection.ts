@@ -46,8 +46,50 @@ export interface MapSyncSaveDataFlagsMessage {
   eventFlag: SerializedByteArray;
 }
 
+export interface ConciergeVoiceInfoMessage {
+  messageType: 'concierge_voice_info';
+  messageRequestId: string;
+  needsAck: true;
+  timestamp: string;
+  gameId: string;
+  porterSessionId: string;
+  gameSessionId: string;
+  targetType: 'VoiceMemory';
+  targetId: number;
+  voiceId: number;
+  currentRelayPoint: string | null;
+  currentRelayLayer: string | null;
+}
+
+export interface MemoryPlayMessage {
+  messageType: 'memory_play';
+  messageRequestId: string;
+  needsAck: false;
+  timestamp: string;
+  gameId: string;
+  porterSessionId: string;
+  gameSessionId: string;
+  memoryId: number;
+  memoryText: string;
+}
+
+export interface ConciergeCompleteMessage {
+  messageType: 'concierge_complete';
+  messageRequestId: string;
+  needsAck: false;
+  timestamp: string;
+  gameId: string;
+  porterSessionId: string;
+  gameSessionId: string;
+  targetType: 'VoiceMemory';
+  targetId: number;
+}
+
 export type MapSyncMessage =
   | MapSyncOpenMessage
   | MapSyncStartMessage
   | MapSyncPlayerInfoMessage
-  | MapSyncSaveDataFlagsMessage;
+  | MapSyncSaveDataFlagsMessage
+  | ConciergeVoiceInfoMessage
+  | MemoryPlayMessage
+  | ConciergeCompleteMessage;
