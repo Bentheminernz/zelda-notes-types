@@ -9,33 +9,46 @@ export interface MapSyncStartMessage {
   messageRequestId: string;
   needsAck: false;
   timestamp: string;
-  gameId: string;
+  gameId: '0' | '1';
   porterSessionId: string;
   gameSessionId: string;
 }
 
-export interface MapSyncPlayerInfoMessage {
+export type TotkPlayerLevel = 'Ground' | 'Sky' | 'Underground';
+export type TotkPlayerLayer = TotkPlayerLevel;
+
+interface MapSyncPlayerInfoMessageBase {
   messageType: 'map_sync_player_info';
   messageRequestId: string;
   needsAck: true;
   timestamp: string;
-  gameId: string;
   porterSessionId: string;
   gameSessionId: string;
   playerPos: [number, number, number];
   playerFront: [number, number, number];
 }
 
-export interface MapSyncSaveDataFlagsMessage {
+export interface BotwMapSyncPlayerInfoMessage extends MapSyncPlayerInfoMessageBase {
+  gameId: '0';
+  playerLayer?: never;
+}
+
+export interface TotkMapSyncPlayerInfoMessage extends MapSyncPlayerInfoMessageBase {
+  gameId: '1';
+  playerLayer: TotkPlayerLayer;
+}
+
+export type MapSyncPlayerInfoMessage =
+  | BotwMapSyncPlayerInfoMessage
+  | TotkMapSyncPlayerInfoMessage;
+
+interface MapSyncSaveDataFlagsMessageBase {
   messageType: 'update_save_data_flags';
   messageRequestId: string;
   needsAck: false;
   timestamp: string;
-  gameId: string;
   porterSessionId: string;
   gameSessionId: string;
-
-  pictureMemory: SerializedByteArray;
   location: SerializedByteArray;
   hiddenKorok: SerializedByteArray;
   enemyLive: SerializedByteArray;
@@ -46,12 +59,30 @@ export interface MapSyncSaveDataFlagsMessage {
   eventFlag: SerializedByteArray;
 }
 
+export interface BotwMapSyncSaveDataFlagsMessage extends MapSyncSaveDataFlagsMessageBase {
+  gameId: '0';
+  pictureMemory: SerializedByteArray;
+}
+
+export interface TotkMapSyncSaveDataFlagsMessage extends MapSyncSaveDataFlagsMessageBase {
+  gameId: '1';
+  korokCarry: SerializedByteArray;
+  signboard: SerializedByteArray;
+  cavemaster: SerializedByteArray;
+  treasureBox: SerializedByteArray;
+  blueprint: SerializedByteArray;
+}
+
+export type MapSyncSaveDataFlagsMessage =
+  | BotwMapSyncSaveDataFlagsMessage
+  | TotkMapSyncSaveDataFlagsMessage;
+
 export interface ConciergeVoiceInfoMessage {
   messageType: 'concierge_voice_info';
   messageRequestId: string;
   needsAck: true;
   timestamp: string;
-  gameId: string;
+  gameId: '0' | '1';
   porterSessionId: string;
   gameSessionId: string;
   targetType: 'VoiceMemory';
@@ -66,7 +97,7 @@ export interface MemoryPlayMessage {
   messageRequestId: string;
   needsAck: false;
   timestamp: string;
-  gameId: string;
+  gameId: '0' | '1';
   porterSessionId: string;
   gameSessionId: string;
   memoryId: number;
@@ -78,11 +109,21 @@ export interface ConciergeCompleteMessage {
   messageRequestId: string;
   needsAck: false;
   timestamp: string;
-  gameId: string;
+  gameId: '0' | '1';
   porterSessionId: string;
   gameSessionId: string;
   targetType: 'VoiceMemory';
   targetId: number;
+}
+
+export interface MemoryStopMessage {
+  messageType: 'memory_stop';
+  messageRequestId: string;
+  needsAck: false;
+  timestamp: string;
+  gameId: '0' | '1';
+  porterSessionId: string;
+  gameSessionId: string;
 }
 
 export type MapSyncMessage =
@@ -92,4 +133,5 @@ export type MapSyncMessage =
   | MapSyncSaveDataFlagsMessage
   | ConciergeVoiceInfoMessage
   | MemoryPlayMessage
-  | ConciergeCompleteMessage;
+  | ConciergeCompleteMessage
+  | MemoryStopMessage;

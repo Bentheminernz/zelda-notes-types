@@ -1,43 +1,23 @@
-export type BotwPosition = readonly [x: number, y: number, z: number];
+import {
+    box,
+    capsule,
+    cylinder,
+    isWithinRegionArea,
+    sphere,
+    type CircularRegion,
+    type Position,
+    type RegionArea,
+} from "./Regions";
 
-export interface BotwCircularRegion {
-    center: BotwPosition;
-    radius: number;
-}
-
-export interface BotwSphereArea extends BotwCircularRegion {
-    shape: "sphere";
-}
-
-export interface BotwBoxArea {
-    shape: "box";
-    center: BotwPosition;
-    halfExtents: BotwPosition;
-    rotationY: number;
-}
-
-export interface BotwCylinderArea {
-    shape: "cylinder";
-    center: BotwPosition;
-    radius: number;
-    halfHeight: number;
-}
-
-export interface BotwCapsuleArea {
-    shape: "capsule";
-    center: BotwPosition;
-    radius: number;
-    halfHeight: number;
-}
-
-export type BotwRegionArea = BotwSphereArea | BotwBoxArea | BotwCylinderArea | BotwCapsuleArea;
+export type BotwPosition = Position;
+export type BotwCircularRegion = CircularRegion;
 
 /**
  * `center` and `radius` provide a convenient horizontal bounding circle.
  * Matching uses the game-derived 3D trigger volumes in `areas`.
  */
 export interface BotwLocationRegion extends BotwCircularRegion {
-    areas: readonly BotwRegionArea[];
+    areas: readonly RegionArea[];
 }
 
 /**
@@ -48,23 +28,23 @@ export interface BotwLocationRegion extends BotwCircularRegion {
 export const BOTW_VILLAGE_REGIONS = {
     ritoVillage: sphereRegion([-3620.765, 288.672, -1799.816], 80),
     gerudoTown: locationRegion([-3844.5, 194.5, 2925], 134.537, [
-        { shape: "box", center: [-3844.5, 194.5, 2925], halfExtents: [100, 50, 90], rotationY: 0.785398 },
+        box([-3844.5, 194.5, 2925], [100, 50, 90], 0.785398),
     ]),
     karaKaraBazaar: sphereRegion([-3239.28, 140.356, 2569.85], 67.501),
     korokForest: sphereRegion([433.816, 268.455, -2208.076], 150),
     goronCity: locationRegion([1680, 495, -2445], 100, [
-        { shape: "cylinder", center: [1680, 495, -2445], radius: 100, halfHeight: 45 },
+        cylinder([1680, 495, -2445], 100, 45),
     ]),
     kakarikoVillage: sphereRegion([1852.767, 227.803, 987.262], 110),
     lurelinVillage: sphereRegion([2868.801, 100.104, 3450.498], 175),
     tarreyTown: sphereRegion([3964.299, 235.622, -1612.209], 65),
     zorasDomain: sphereRegion([3321.546, 241.756, -502.415], 150),
     hatenoVillage: locationRegion([3515, 230, 2145], 320, [
-        { shape: "sphere", center: [3683.176, 239.097, 2079.311], radius: 139.152 },
-        { shape: "sphere", center: [3379.61, 225.453, 2176.045], radius: 130 },
-        { shape: "sphere", center: [3337.337, 215.453, 2233.17], radius: 120 },
-        { shape: "sphere", center: [3598.36, 252.516, 2137.678], radius: 80 },
-        { shape: "sphere", center: [3478.329, 199.508, 2143.116], radius: 100 },
+        sphere([3683.176, 239.097, 2079.311], 139.152),
+        sphere([3379.61, 225.453, 2176.045], 130),
+        sphere([3337.337, 215.453, 2233.17], 120),
+        sphere([3598.36, 252.516, 2137.678], 80),
+        sphere([3478.329, 199.508, 2143.116], 100),
     ]),
 } as const satisfies Record<string, BotwLocationRegion>;
 
@@ -114,59 +94,25 @@ export type BotwTowerRegionName = keyof typeof BOTW_TOWER_REGIONS;
 function locationRegion(
     center: BotwPosition,
     radius: number,
-    areas: readonly BotwRegionArea[],
+    areas: readonly RegionArea[],
 ): BotwLocationRegion {
     return { center, radius, areas };
 }
 
 function sphereRegion(center: BotwPosition, radius: number): BotwLocationRegion {
-    return locationRegion(center, radius, [{ shape: "sphere", center, radius }]);
+    return locationRegion(center, radius, [sphere(center, radius)]);
 }
 
 function capsuleRegion(center: BotwPosition): BotwLocationRegion {
     return locationRegion(center, TOWER_RADIUS, [
-        { shape: "capsule", center, radius: TOWER_RADIUS, halfHeight: TOWER_HALF_HEIGHT },
+        capsule(center, TOWER_RADIUS, TOWER_HALF_HEIGHT),
     ]);
 }
 
-/** Checks a position against one official 3D map trigger volume. */
-export function isWithinBotwArea(position: BotwPosition, area: BotwRegionArea): boolean {
-    const deltaX = position[0] - area.center[0];
-    const deltaY = position[1] - area.center[1];
-    const deltaZ = position[2] - area.center[2];
-
-    if (area.shape === "sphere") {
-        return deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ <= area.radius * area.radius;
-    }
-
-    if (area.shape === "box") {
-        const cosine = Math.cos(area.rotationY);
-        const sine = Math.sin(area.rotationY);
-        const localX = cosine * deltaX - sine * deltaZ;
-        const localZ = sine * deltaX + cosine * deltaZ;
-        return Math.abs(localX) <= area.halfExtents[0]
-            && Math.abs(deltaY) <= area.halfExtents[1]
-            && Math.abs(localZ) <= area.halfExtents[2];
-    }
-
-    if (area.shape === "cylinder") {
-        return deltaX * deltaX + deltaZ * deltaZ <= area.radius * area.radius
-            && Math.abs(deltaY) <= area.halfHeight;
-    }
-
-    const nearestY = Math.max(-area.halfHeight, Math.min(deltaY, area.halfHeight));
-    const distanceFromSegmentY = deltaY - nearestY;
-    return deltaX * deltaX + distanceFromSegmentY * distanceFromSegmentY + deltaZ * deltaZ
-        <= area.radius * area.radius;
-}
-
-/**
- * Checks official location volumes when available. Plain circular regions retain
- * the legacy horizontal X/Z behavior for existing consumers.
- */
+/** Takes a players position and a region, returns True if in that region */
 export function isWithinBotwRegion(position: BotwPosition, region: BotwCircularRegion): boolean {
     if ("areas" in region && Array.isArray(region.areas)) {
-        return (region.areas as readonly BotwRegionArea[]).some((area) => isWithinBotwArea(position, area));
+        return (region.areas as readonly RegionArea[]).some((area) => isWithinRegionArea(position, area));
     }
 
     const deltaX = position[0] - region.center[0];

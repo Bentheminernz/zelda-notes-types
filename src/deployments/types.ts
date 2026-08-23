@@ -27,10 +27,10 @@ export interface ZeldaNotesDeployment {
     sendTotkSchemaStoneToConsole: ZeldaNotesDeploymentAction;
     /** /totk/schema-stones/my */
     favouriteTotkSchemaStone: ZeldaNotesDeploymentAction;
-    /** /botw/complete-guide */
-    createBotwPorterSession: ZeldaNotesDeploymentAction;
-    /** /botw/complete-guide */
-    acknowledgeBotwPorterSession: ZeldaNotesDeploymentAction;
+    /** /{game}/complete-guide */
+    createPorterSession: ZeldaNotesPorterSessionAction;
+    /** /{game}/complete-guide */
+    acknowledgePorterSession: ZeldaNotesPorterSessionAction;
   }
 }
 
@@ -48,4 +48,11 @@ export interface ZeldaNotesDeploymentAction {
     action: string;
     stateTree: (params?: Record<string, string | number>) => string;
     buildUrl: (params?: Record<string, string>, includeBaseURL?: boolean) => string;
+}
+
+/** A shared porter-session action routed to BotW (`0`) or TotK (`1`). */
+export interface ZeldaNotesPorterSessionAction {
+    action: string;
+    stateTree: (gameId: '0' | '1') => string;
+    buildUrl: (gameId: '0' | '1', includeBaseURL?: boolean) => string;
 }

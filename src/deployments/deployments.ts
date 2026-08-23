@@ -1,5 +1,5 @@
 import { ZeldaNotesDeployment } from "./types";
-import { createAction, createRoute } from "./utils";
+import { createAction, createPorterSessionAction, createRoute } from "./utils";
 
 /** As of 2026-08-03 */
 export const LATEST_DEPLOYMENT_ID = "783666f6880ab3979bdc7b15f8ad24f544e472e5";
@@ -39,13 +39,11 @@ export const ZELDA_NOTES_DEPLOYMENTS: Record<string, ZeldaNotesDeployment> = {
         "403395f6beecdcd64f875f062d85bc3bcf8fda828a",
         ["totk", "schema-stones", "my"]
       ),
-      createBotwPorterSession: createAction(
-        "70133dd2eb7d5126fda8aa9c8ff56d5a0376deadba",
-        ["botw", "complete-guide"]
+      createPorterSession: createPorterSessionAction(
+        "70133dd2eb7d5126fda8aa9c8ff56d5a0376deadba"
       ),
-      acknowledgeBotwPorterSession: createAction(
-        "400d043452ef637b91e45e5861062b9677aa6fbf22",
-        ["botw", "complete-guide"]
+      acknowledgePorterSession: createPorterSessionAction(
+        "400d043452ef637b91e45e5861062b9677aa6fbf22"
       )
       // Actions im unsure about
       // 604c7b3181c5e3d9a2957cc7c3b4107f4160cd5bc7 - /complete-guide - Something to do with a voice navigation
@@ -84,13 +82,11 @@ export const ZELDA_NOTES_DEPLOYMENTS: Record<string, ZeldaNotesDeployment> = {
         ["totk", "schema-stones", "my"]
       ),
       // The 2 below are from 783666f6880ab3979bdc7b15f8ad24f544e472e5
-      createBotwPorterSession: createAction(
-        "70133dd2eb7d5126fda8aa9c8ff56d5a0376deadba",
-        ["botw", "complete-guide"]
+      createPorterSession: createPorterSessionAction(
+        "70133dd2eb7d5126fda8aa9c8ff56d5a0376deadba"
       ),
-      acknowledgeBotwPorterSession: createAction(
-        "400d043452ef637b91e45e5861062b9677aa6fbf22",
-        ["botw", "complete-guide"]
+      acknowledgePorterSession: createPorterSessionAction(
+        "400d043452ef637b91e45e5861062b9677aa6fbf22"
       )
     }
   }

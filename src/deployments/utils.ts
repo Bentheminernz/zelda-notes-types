@@ -1,5 +1,11 @@
 import { LATEST_DEPLOYMENT_ID, ZELDA_NOTES_DEPLOYMENTS, WEBSERVICE_BASE_URL } from "./deployments";
-import { PathSegment, ZeldaNotesDeployment, ZeldaNotesDeploymentAction, ZeldaNotesDeploymentRoute } from "./types";
+import {
+    PathSegment,
+    ZeldaNotesDeployment,
+    ZeldaNotesDeploymentAction,
+    ZeldaNotesDeploymentRoute,
+    ZeldaNotesPorterSessionAction,
+} from "./types";
 
 type CompiledSegment = string | { param: string; value: string | number };
 
@@ -8,7 +14,7 @@ function compileNextStateTree(segments: CompiledSegment[]): string {
 
     for (let i = segments.length - 1; i >= 0; i--) {
         const seg = segments[i];
-        
+
         if (typeof seg === 'object') {
             currentChildren = [
                 [seg.param, String(seg.value), "d"],
@@ -28,7 +34,7 @@ function compileNextStateTree(segments: CompiledSegment[]): string {
     }
 
     const fullTree = ["", { children: currentChildren }, null, null, true];
-    
+
     return encodeURIComponent(JSON.stringify(fullTree));
 }
 
@@ -75,6 +81,20 @@ export function createAction(actionId: string, segments: PathSegment[]): ZeldaNo
         action: actionId,
         stateTree: createRoute(segments).stateTree,
         buildUrl: createRoute(segments).buildUrl
+    };
+}
+
+/** Creates an action shared by the BotW and TotK complete-guide routes. */
+export function createPorterSessionAction(actionId: string): ZeldaNotesPorterSessionAction {
+    const getRoute = (gameId: '0' | '1') => {
+        const game = gameId === '0' ? 'botw' : 'totk';
+        return createRoute([game, 'complete-guide']);
+    };
+
+    return {
+        action: actionId,
+        stateTree: (gameId) => getRoute(gameId).stateTree(),
+        buildUrl: (gameId, includeBaseURL = false) => getRoute(gameId).buildUrl(undefined, includeBaseURL),
     };
 }
 

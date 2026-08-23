@@ -1,8 +1,12 @@
 import {
-    isWithinBotwArea,
-    type BotwPosition,
-    type BotwRegionArea,
-} from "./BotwRegions";
+    box,
+    cylinder,
+    isWithinRegionArea,
+    sphere,
+    type Position,
+    type RegionArea,
+} from "./Regions";
+import type { TotkPlayerLevel } from "../types/ContinuousConnection";
 
 export type TotkMapLayer = "surface" | "sky" | "depths";
 
@@ -11,21 +15,29 @@ export const TOTK_SKY_MIN_Y = 500;
 export const TOTK_DEPTHS_MAX_Y = -300;
 
 export interface TotkCircularRegion {
-    center: BotwPosition;
+    center: Position;
     radius: number;
     layer: TotkMapLayer;
 }
 
 /** Official regions have exact 3D volumes; marker-only locations fall back to a circular estimate. */
 export interface TotkLocationRegion extends TotkCircularRegion {
-    areas?: readonly BotwRegionArea[];
+    areas?: readonly RegionArea[];
 }
 
 /** Returns an altitude-based layer estimate. Exact location matching uses game-defined 3D volumes instead. */
-export function getTotkMapLayer(position: BotwPosition): TotkMapLayer {
+export function getTotkMapLayer(position: Position): TotkMapLayer {
     if (position[1] >= TOTK_SKY_MIN_Y) return "sky";
     if (position[1] <= TOTK_DEPTHS_MAX_Y) return "depths";
     return "surface";
+}
+
+/** Returns the porter player level inferred from the Y coordinate in `playerPos`. */
+export function getTotkPlayerLevel(playerPos: Position): TotkPlayerLevel {
+    const layer = getTotkMapLayer(playerPos);
+    if (layer === "depths") return "Underground";
+    if (layer === "sky") return "Sky";
+    return "Ground";
 }
 
 /**
@@ -200,37 +212,25 @@ export type TotkAbandonedMineRegionName = keyof typeof TOTK_ABANDONED_MINE_REGIO
 export type TotkSkyArchipelagoRegionName = keyof typeof TOTK_SKY_ARCHIPELAGO_REGIONS;
 
 function locationRegion(
-    center: BotwPosition,
+    center: Position,
     radius: number,
-    areas: readonly BotwRegionArea[],
+    areas: readonly RegionArea[],
     layer: TotkMapLayer = "surface",
 ): TotkLocationRegion {
     return { center, radius, layer, areas };
 }
 
-function sphere(center: BotwPosition, radius: number): BotwRegionArea {
-    return { shape: "sphere", center, radius };
-}
-
 function sphereRegion(
-    center: BotwPosition,
+    center: Position,
     radius: number,
     layer: TotkMapLayer = "surface",
 ): TotkLocationRegion {
     return locationRegion(center, radius, [sphere(center, radius)], layer);
 }
 
-function box(center: BotwPosition, halfExtents: BotwPosition, rotationY: number): BotwRegionArea {
-    return { shape: "box", center, halfExtents, rotationY };
-}
-
-function cylinder(center: BotwPosition, radius: number, halfHeight: number): BotwRegionArea {
-    return { shape: "cylinder", center, radius, halfHeight };
-}
-
 function boxRegion(
-    center: BotwPosition,
-    halfExtents: BotwPosition,
+    center: Position,
+    halfExtents: Position,
     rotationY: number,
     layer: TotkMapLayer,
 ): TotkLocationRegion {
@@ -243,7 +243,7 @@ function boxRegion(
 }
 
 function cylinderRegion(
-    center: BotwPosition,
+    center: Position,
     radius: number,
     halfHeight: number,
     layer: TotkMapLayer,
@@ -251,18 +251,18 @@ function cylinderRegion(
     return locationRegion(center, radius, [cylinder(center, radius, halfHeight)], layer);
 }
 
-function towerRegion(center: BotwPosition): TotkLocationRegion {
+function towerRegion(center: Position): TotkLocationRegion {
     return locationRegion(center, 35, [cylinder(center, 35, 50)]);
 }
 
-function estimatedCircleRegion(center: BotwPosition, radius: number): TotkLocationRegion {
+function estimatedCircleRegion(center: Position, radius: number): TotkLocationRegion {
     return { center, radius, layer: "surface" };
 }
 
 /** Checks a position against a TotK region, using official 3D volumes when available. */
-export function isWithinTotkRegion(position: BotwPosition, region: TotkCircularRegion): boolean {
+export function isWithinTotkRegion(position: Position, region: TotkCircularRegion): boolean {
     if ("areas" in region && Array.isArray(region.areas)) {
-        return (region.areas as readonly BotwRegionArea[]).some((area) => isWithinBotwArea(position, area));
+        return (region.areas as readonly RegionArea[]).some((area) => isWithinRegionArea(position, area));
     }
 
     if (getTotkMapLayer(position) !== region.layer) return false;
@@ -272,32 +272,32 @@ export function isWithinTotkRegion(position: BotwPosition, region: TotkCircularR
 }
 
 /** Returns the town or settlement trigger containing a position, or null. */
-export function getTotkVillageRegion(position: BotwPosition): TotkVillageRegionName | null {
+export function getTotkVillageRegion(position: Position): TotkVillageRegionName | null {
     return getRegionName(position, TOTK_VILLAGE_REGIONS);
 }
 
 /** Returns the stable trigger containing a position, or null. */
-export function getTotkStableRegion(position: BotwPosition): TotkStableRegionName | null {
+export function getTotkStableRegion(position: Position): TotkStableRegionName | null {
     return getRegionName(position, TOTK_STABLE_REGIONS);
 }
 
 /** Returns the Skyview Tower trigger containing a position, or null. */
-export function getTotkTowerRegion(position: BotwPosition): TotkTowerRegionName | null {
+export function getTotkTowerRegion(position: Position): TotkTowerRegionName | null {
     return getRegionName(position, TOTK_TOWER_REGIONS);
 }
 
 /** Returns the abandoned mine trigger containing a Depths position, or null. */
-export function getTotkAbandonedMineRegion(position: BotwPosition): TotkAbandonedMineRegionName | null {
+export function getTotkAbandonedMineRegion(position: Position): TotkAbandonedMineRegionName | null {
     return getRegionName(position, TOTK_ABANDONED_MINE_REGIONS);
 }
 
 /** Returns the named sky archipelago trigger containing a position, or null. */
-export function getTotkSkyArchipelagoRegion(position: BotwPosition): TotkSkyArchipelagoRegionName | null {
+export function getTotkSkyArchipelagoRegion(position: Position): TotkSkyArchipelagoRegionName | null {
     return getRegionName(position, TOTK_SKY_ARCHIPELAGO_REGIONS);
 }
 
 function getRegionName<T extends Record<string, TotkLocationRegion>>(
-    position: BotwPosition,
+    position: Position,
     regions: T,
 ): keyof T | null {
     for (const name of Object.keys(regions) as (keyof T)[]) {
