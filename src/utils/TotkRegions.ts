@@ -6,13 +6,17 @@ import {
     type Position,
     type RegionArea,
 } from "./Regions";
-import type { TotkPlayerLevel } from "../types/ContinuousConnection";
+import type { TotkPlayerLevel, TotkVisiblePlayerLayer } from "../types/ContinuousConnection";
 
 export type TotkMapLayer = "surface" | "sky" | "depths";
+export type TotkRegionLayer = TotkMapLayer | TotkPlayerLevel | TotkVisiblePlayerLayer;
 
 /** These boundaries are only an altitude heuristic; high surface mountains overlap sky altitudes. */
 export const TOTK_SKY_MIN_Y = 500;
 export const TOTK_DEPTHS_MAX_Y = -300;
+
+const ABANDONED_MINE_RADIUS = 200;
+const ABANDONED_MINE_HALF_HEIGHT = 180;
 
 export interface TotkCircularRegion {
     center: Position;
@@ -20,7 +24,7 @@ export interface TotkCircularRegion {
     layer: TotkMapLayer;
 }
 
-/** Official regions have exact 3D volumes; marker-only locations fall back to a circular estimate. */
+/** Most regions use exact 3D volumes; marker-only and full-complex locations may include estimates. */
 export interface TotkLocationRegion extends TotkCircularRegion {
     areas?: readonly RegionArea[];
 }
@@ -32,12 +36,12 @@ export function getTotkMapLayer(position: Position): TotkMapLayer {
     return "surface";
 }
 
-/** Returns the porter player level inferred from the Y coordinate in `playerPos`. */
-export function getTotkPlayerLevel(playerPos: Position): TotkPlayerLevel {
+/** Returns a visible map-layer estimate inferred from the Y coordinate in `playerPos`. */
+export function getTotkPlayerLevel(playerPos: Position): TotkVisiblePlayerLayer {
     const layer = getTotkMapLayer(playerPos);
-    if (layer === "depths") return "Underground";
+    if (layer === "depths") return "Depths";
     if (layer === "sky") return "Sky";
-    return "Ground";
+    return "Surface";
 }
 
 /**
@@ -68,7 +72,10 @@ export const TOTK_VILLAGE_REGIONS = {
         cylinder([1734.077, 469.109, -2547.36], 55.168, 55.168),
     ]),
     yunoboCoHq: sphereRegion([1618.5, 420, -2858.5], 85),
-    southernMine: sphereRegion([1657.886, 378.497, -1973.852], 60),
+    southernMine: locationRegion([1657.886, 378.497, -1973.852], 210, [
+        sphere([1657.886, 378.497, -1973.852], 60),
+        box([1800.955, 425.915, -1983.352], [7, 5, 2], -0.872665),
+    ]),
     bedrockBistro: sphereRegion([1730.5, 327.5, -1539], 55),
     lookoutLanding: locationRegion([-254.12, 123.447, -101.602], 83.45, [
         box([-254.12, 123.447, -101.602], [55.012, 16.807, 62.732], 0),
@@ -111,7 +118,15 @@ export const TOTK_VILLAGE_REGIONS = {
         box([-3662.441, 433.206, 1351.482], [34.418, 17.971, 39.394], -1.048046),
     ]),
     flightRange: sphereRegion([-3808.689, 222.17, -2302.08], 50),
-    forgottenTemple: sphereRegion([-1423.208, -29.548, -2260.936], 80),
+    luckyCloverGazette: locationRegion([-3269, 184.466, -1776], 65, [
+        sphere([-3255.571, 184.466, -1757.626], 40),
+        sphere([-3282.353, 184.466, -1794.933], 40),
+        cylinder([-3269, 184.466, -1776], 65, 50),
+    ]),
+    forgottenTemple: locationRegion([-1185.136, -36.756, -2562.288], 465, [
+        box([-1185.136, -36.756, -2562.288], [100, 66.5, 395], -0.7),
+        sphere([-1423.208, -29.548, -2260.936], 80),
+    ]),
 } as const satisfies Record<string, TotkLocationRegion>;
 
 export const TOTK_STABLE_REGIONS = {
@@ -162,24 +177,29 @@ export const TOTK_TOWER_REGIONS = {
 } as const satisfies Record<string, TotkLocationRegion>;
 
 export const TOTK_ABANDONED_MINE_REGIONS = {
-    greatAbandonedCentralMine: locationRegion([-770, -510, 1890], 160, [
+    // Official discovery triggers are supplemented with broad volumes covering each full mine complex.
+    greatAbandonedCentralMine: locationRegion([-770, -510, 1890], 240, [
         box([-811.155, -583.063, 1922.583], [60.765, 124.82, 90.129], -0.785398),
         cylinder([-729.122, -444.216, 1859.212], 80, 30),
+        cylinder([-770, -510, 1890], 240, ABANDONED_MINE_HALF_HEIGHT),
     ], "depths"),
-    abandonedHebraMine: sphereRegion([-3473.313, -468.548, -1852.229], 137.92, "depths"),
-    abandonedGerudoMine: sphereRegion([-3805.02, -524.426, 2876.482], 113.373, "depths"),
-    abandonedKaraKaraMine: sphereRegion([-3213.222, -452.986, 2472.537], 64.34, "depths"),
-    abandonedEldinMine: sphereRegion([1644.033, -788.04, -2406.065], 67.761, "depths"),
-    abandonedKakarikoMine: sphereRegion([1834.819, -627.515, 1198.487], 106.132, "depths"),
-    abandonedLurelinMine: sphereRegion([2902.169, -436.025, 3381.745], 88.2, "depths"),
-    abandonedTarreyMine: sphereRegion([3968.37, -542.007, -1610.529], 72.491, "depths"),
-    abandonedLanayruMine: sphereRegion([3281.13, -723.967, -563.565], 74.827, "depths"),
-    abandonedHatenoMine: sphereRegion([3567.668, -601.87, 2238.528], 89.029, "depths"),
+    abandonedHebraMine: abandonedMineRegion([-3473.313, -468.548, -1852.229], 137.92),
+    abandonedGerudoMine: abandonedMineRegion([-3805.02, -524.426, 2876.482], 113.373),
+    abandonedKaraKaraMine: abandonedMineRegion([-3213.222, -452.986, 2472.537], 64.34),
+    abandonedEldinMine: abandonedMineRegion([1644.033, -788.04, -2406.065], 67.761),
+    abandonedKakarikoMine: abandonedMineRegion([1834.819, -627.515, 1198.487], 106.132),
+    abandonedLurelinMine: abandonedMineRegion([2902.169, -436.025, 3381.745], 88.2),
+    abandonedTarreyMine: abandonedMineRegion([3968.37, -542.007, -1610.529], 72.491),
+    abandonedLanayruMine: abandonedMineRegion([3281.13, -723.967, -563.565], 74.827),
+    abandonedHatenoMine: abandonedMineRegion([3567.668, -601.87, 2238.528], 89.029),
 } as const satisfies Record<string, TotkLocationRegion>;
 
 export const TOTK_SKY_ARCHIPELAGO_REGIONS = {
     tabanthaSkyArchipelago: boxRegion([-3676.139, 1339.59, -664.48], [500, 400, 500], 0, "sky"),
+    northTabanthaSkyArchipelago: boxRegion([-3602.652, 1208.056, -1503.591], [150, 150, 300], 1.151281, "sky"),
     northGerudoSkyArchipelago: cylinderRegion([-3580.118, 1567, 526.512], 700, 700, "sky"),
+    westHebraSkyArchipelago: boxRegion([-3782.046, 555.487, -2640.894], [225, 200, 350], 0, "sky"),
+    southHebraSkyArchipelago: boxRegion([-3124.229, 576.5, -2042.679], [100, 100, 300], -0.396886, "sky"),
     westHyruleSkyArchipelago: boxRegion([-2290.425, 850, 411.736], [150, 150, 150], 0, "sky"),
     eastGerudoSkyArchipelago: boxRegion([-1942.395, 912.254, 2107.477], [350, 300, 450], 0.037097, "sky"),
     eastHebraSkyArchipelago: boxRegion([-1783.448, 791.726, -3397.567], [550, 200, 300], 0.449392, "sky"),
@@ -259,50 +279,79 @@ function estimatedCircleRegion(center: Position, radius: number): TotkLocationRe
     return { center, radius, layer: "surface" };
 }
 
-/** Checks a position against a TotK region, using official 3D volumes when available. */
-export function isWithinTotkRegion(position: Position, region: TotkCircularRegion): boolean {
+function abandonedMineRegion(center: Position, triggerRadius: number): TotkLocationRegion {
+    return locationRegion(center, ABANDONED_MINE_RADIUS, [
+        sphere(center, triggerRadius),
+        cylinder(center, ABANDONED_MINE_RADIUS, ABANDONED_MINE_HALF_HEIGHT),
+    ], "depths");
+}
+
+/** Checks a position against a TotK region. Pass Zelda Notes' player layer to avoid cross-layer matches. */
+export function isWithinTotkRegion(
+    position: Position,
+    region: TotkCircularRegion,
+    playerLayer?: TotkRegionLayer,
+): boolean {
+    if (playerLayer && normalizeTotkMapLayer(playerLayer) !== region.layer) return false;
+
     if ("areas" in region && Array.isArray(region.areas)) {
         return (region.areas as readonly RegionArea[]).some((area) => isWithinRegionArea(position, area));
     }
 
-    if (getTotkMapLayer(position) !== region.layer) return false;
+    if (!playerLayer && getTotkMapLayer(position) !== region.layer) return false;
     const deltaX = position[0] - region.center[0];
     const deltaZ = position[2] - region.center[2];
     return deltaX * deltaX + deltaZ * deltaZ <= region.radius * region.radius;
 }
 
 /** Returns the town or settlement trigger containing a position, or null. */
-export function getTotkVillageRegion(position: Position): TotkVillageRegionName | null {
-    return getRegionName(position, TOTK_VILLAGE_REGIONS);
+export function getTotkVillageRegion(
+    position: Position,
+    playerLayer?: TotkRegionLayer,
+): TotkVillageRegionName | null {
+    return getRegionName(position, TOTK_VILLAGE_REGIONS, playerLayer);
 }
 
 /** Returns the stable trigger containing a position, or null. */
-export function getTotkStableRegion(position: Position): TotkStableRegionName | null {
-    return getRegionName(position, TOTK_STABLE_REGIONS);
+export function getTotkStableRegion(position: Position, playerLayer?: TotkRegionLayer): TotkStableRegionName | null {
+    return getRegionName(position, TOTK_STABLE_REGIONS, playerLayer);
 }
 
 /** Returns the Skyview Tower trigger containing a position, or null. */
-export function getTotkTowerRegion(position: Position): TotkTowerRegionName | null {
-    return getRegionName(position, TOTK_TOWER_REGIONS);
+export function getTotkTowerRegion(position: Position, playerLayer?: TotkRegionLayer): TotkTowerRegionName | null {
+    return getRegionName(position, TOTK_TOWER_REGIONS, playerLayer);
 }
 
 /** Returns the abandoned mine trigger containing a Depths position, or null. */
-export function getTotkAbandonedMineRegion(position: Position): TotkAbandonedMineRegionName | null {
-    return getRegionName(position, TOTK_ABANDONED_MINE_REGIONS);
+export function getTotkAbandonedMineRegion(
+    position: Position,
+    playerLayer?: TotkRegionLayer,
+): TotkAbandonedMineRegionName | null {
+    return getRegionName(position, TOTK_ABANDONED_MINE_REGIONS, playerLayer);
 }
 
 /** Returns the named sky archipelago trigger containing a position, or null. */
-export function getTotkSkyArchipelagoRegion(position: Position): TotkSkyArchipelagoRegionName | null {
-    return getRegionName(position, TOTK_SKY_ARCHIPELAGO_REGIONS);
+export function getTotkSkyArchipelagoRegion(
+    position: Position,
+    playerLayer?: TotkRegionLayer,
+): TotkSkyArchipelagoRegionName | null {
+    return getRegionName(position, TOTK_SKY_ARCHIPELAGO_REGIONS, playerLayer);
 }
 
 function getRegionName<T extends Record<string, TotkLocationRegion>>(
     position: Position,
     regions: T,
+    playerLayer?: TotkRegionLayer,
 ): keyof T | null {
     for (const name of Object.keys(regions) as (keyof T)[]) {
-        if (isWithinTotkRegion(position, regions[name]!)) return name;
+        if (isWithinTotkRegion(position, regions[name]!, playerLayer)) return name;
     }
 
     return null;
+}
+
+function normalizeTotkMapLayer(layer: TotkRegionLayer): TotkMapLayer {
+    if (layer === "Sky" || layer === "sky") return "sky";
+    if (layer === "Underground" || layer === "Depths" || layer === "depths") return "depths";
+    return "surface";
 }

@@ -17,6 +17,9 @@ export interface MapSyncStartMessage {
 export type TotkPlayerLevel = 'Ground' | 'Sky' | 'Underground';
 export type TotkPlayerLayer = TotkPlayerLevel;
 
+/** The Player Layer the **user** should see */
+export type TotkVisiblePlayerLayer = 'Surface' | 'Sky' | 'Depths';
+
 interface MapSyncPlayerInfoMessageBase {
   messageType: 'map_sync_player_info';
   messageRequestId: string;
