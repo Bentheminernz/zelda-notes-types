@@ -50,13 +50,20 @@ export function getTotkPlayerLevel(playerPos: Position): TotkVisiblePlayerLayer 
  * Emergency Shelter remains intentionally excluded.
  */
 export const TOTK_VILLAGE_REGIONS = {
-    ritoVillage: locationRegion([-3501, 215, -1835], 210, [
+    luckyCloverGazette: locationRegion([-3269, 184.466, -1776], 65, [
+        sphere([-3255.571, 184.466, -1757.626], 40),
+        sphere([-3282.353, 184.466, -1794.933], 40),
+        cylinder([-3269, 184.466, -1776], 65, 50),
+    ]),
+    ritoVillage: locationRegion([-3620, 210, -1800], 450, [
         sphere([-3620.765, 208.672, -1799.816], 80),
         sphere([-3482, 208.672, -1841.5], 50),
         sphere([-3429.5, 215.5, -1886.5], 40),
         sphere([-3382, 206, -1805], 35),
         sphere([-3408, 208.672, -1845], 40),
         sphere([-3522.5, 230, -1825], 40),
+        // The official triggers cover individual islands; this covers the full Lake Totori basin.
+        cylinder([-3620, 210, -1800], 450, 200),
     ]),
     gerudoShelter: locationRegion([-3866, 116.655, 2942], 113.137, [
         box([-3866, 116.655, 2942], [80, 16, 80], 0.785398),
@@ -118,11 +125,6 @@ export const TOTK_VILLAGE_REGIONS = {
         box([-3662.441, 433.206, 1351.482], [34.418, 17.971, 39.394], -1.048046),
     ]),
     flightRange: sphereRegion([-3808.689, 222.17, -2302.08], 50),
-    luckyCloverGazette: locationRegion([-3269, 184.466, -1776], 65, [
-        sphere([-3255.571, 184.466, -1757.626], 40),
-        sphere([-3282.353, 184.466, -1794.933], 40),
-        cylinder([-3269, 184.466, -1776], 65, 50),
-    ]),
     forgottenTemple: locationRegion([-1185.136, -36.756, -2562.288], 465, [
         box([-1185.136, -36.756, -2562.288], [100, 66.5, 395], -0.7),
         sphere([-1423.208, -29.548, -2260.936], 80),
