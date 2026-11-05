@@ -15,6 +15,8 @@ export interface ZeldaNotesDeployment {
     getTotkItemExchangeBoxes: ZeldaNotesDeploymentRoute;
     /** /totk/voice-memory */
     getTotkVoiceMemories: ZeldaNotesDeploymentRoute;
+    /** /totk/complete-guide */
+    getTotkCompleteGuide: ZeldaNotesDeploymentRoute;
     /** /botw/profile */
     getBotwProfile: ZeldaNotesDeploymentRoute;
     /** /botw/complete-guide */
@@ -31,6 +33,8 @@ export interface ZeldaNotesDeployment {
     createPorterSession: ZeldaNotesPorterSessionAction;
     /** /{game}/complete-guide */
     acknowledgePorterSession: ZeldaNotesPorterSessionAction;
+    /** /{game}/complete-guide */
+    endPorterSession: ZeldaNotesPorterSessionAction;
   }
 }
 

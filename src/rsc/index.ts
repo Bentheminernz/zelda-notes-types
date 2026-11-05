@@ -4,6 +4,7 @@ import { decodeTotkPlayReportRsc } from "./APIMethods/TotkPlayReport.rsc.js";
 import { decodeTotkSchemaStonesRsc } from "./APIMethods/TotkSchemaStones.rsc.js";
 import { decodeTotkItemBoxRsc } from "./APIMethods/TotkItemBox.rsc.js";
 import { decodeTotkVoiceMemoriesRsc } from "./APIMethods/TotkVoiceMemories.rsc.js";
+import { decodeTotkCompleteGuideRsc } from "./APIMethods/TotkCompleteGuide.rsc.js";
 
 import { decodeBotwProfileRsc } from "./APIMethods/BotwProfile.rsc.js";
 import {
@@ -31,4 +32,5 @@ export const TotkRsc = {
     decodeSchemaStones: decodeTotkSchemaStonesRsc,
     decodeItemBox: decodeTotkItemBoxRsc,
     decodeVoiceMemories: decodeTotkVoiceMemoriesRsc,
+    decodeCompleteGuide: decodeTotkCompleteGuideRsc,
 };

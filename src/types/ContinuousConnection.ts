@@ -1,3 +1,10 @@
+enum GameId {
+  /** The Legend of Zelda: Breath of the Wild */
+  botw = '0',
+  /** The Legend of Zelda: Tears of the Kingdom */
+  totk = '1'
+}
+
 export type SerializedByteArray = Record<`${number}`, number>;
 
 export interface MapSyncOpenMessage {
@@ -9,7 +16,7 @@ export interface MapSyncStartMessage {
   messageRequestId: string;
   needsAck: false;
   timestamp: string;
-  gameId: '0' | '1';
+  gameId: GameId;
   porterSessionId: string;
   gameSessionId: string;
 }
@@ -80,6 +87,22 @@ export type MapSyncSaveDataFlagsMessage =
   | BotwMapSyncSaveDataFlagsMessage
   | TotkMapSyncSaveDataFlagsMessage;
 
+export type ConciergeTargetType =
+  | 'Location'
+  | 'Enemy'
+  | 'EnemyDefeated'
+  | 'EnemyDefeatedStrong'
+  | 'VoiceMemory'
+  | 'PictureMemory'
+  | 'HiddenKorok'
+  | 'Challenge'
+  | 'Signboard'
+  | 'Cavemaster'
+  | 'TreasureBox'
+  | 'Blueprint'
+  | 'KorokCarry'
+  | 'NoSaveDataFlag';
+
 export interface ConciergeVoiceInfoMessage {
   messageType: 'concierge_voice_info';
   messageRequestId: string;
@@ -88,7 +111,7 @@ export interface ConciergeVoiceInfoMessage {
   gameId: '0' | '1';
   porterSessionId: string;
   gameSessionId: string;
-  targetType: 'VoiceMemory';
+  targetType: ConciergeTargetType;
   targetId: number;
   voiceId: number;
   currentRelayPoint: string | null;
@@ -115,7 +138,7 @@ export interface ConciergeCompleteMessage {
   gameId: '0' | '1';
   porterSessionId: string;
   gameSessionId: string;
-  targetType: 'VoiceMemory';
+  targetType: ConciergeTargetType;
   targetId: number;
 }
 

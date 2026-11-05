@@ -1,6 +1,9 @@
 import type {
     BotwCompleteGuide,
     BotwCompleteGuideFlags,
+    BotwCompleteGuidePlace,
+    BotwCompleteGuidePlaceGroup,
+    BotwCompleteGuidePlaces,
     BotwCreatePorterSessionResponse,
 } from "../../types/BotwCompleteGuide.js";
 import {
@@ -12,6 +15,8 @@ import {
     type RscInput,
     type RscMap,
 } from "../rsc.js";
+import { BOTW_SAVE_DATA_PLACES, getSaveDataBitIndex } from "../../utils/SaveDataPlaces.js";
+import { categoryFieldNames, isBitSet, type BotwSaveDataPlaceKey, type SaveDataFlagFieldName } from "../../utils/SaveDataFlags.js";
 
 const decodePorterSessionResponse: RscDecoder<BotwCreatePorterSessionResponse> = (value) => {
     if (!isObject(value)) return null;
@@ -91,6 +96,37 @@ function decodeCompleteGuideFlags(rsc: RscMap, value: unknown): BotwCompleteGuid
     };
 }
 
+/**
+ * Decodes every place from the bundled BotW place list against the flag
+ * bytes, grouped by subcategory (dungeon, tower, hiddenKorok, ...).
+ */
+function decodeCompleteGuidePlaces(flags: BotwCompleteGuideFlags): BotwCompleteGuidePlaces {
+    const flagBytes = flags as unknown as Record<SaveDataFlagFieldName, Uint8Array>;
+    const groups = {} as BotwCompleteGuidePlaces;
+
+    for (const place of BOTW_SAVE_DATA_PLACES) {
+        const fieldName = categoryFieldNames[place.saveDataFlag];
+        const completed = fieldName !== null && isBitSet(flagBytes[fieldName], getSaveDataBitIndex(place));
+        const decoded: BotwCompleteGuidePlace = { ...place, completed };
+
+        const key = place.viewSubCategory as BotwSaveDataPlaceKey;
+        const group = groups[key] as BotwCompleteGuidePlaceGroup | undefined;
+        if (group) {
+            group.completed += completed ? 1 : 0;
+            group.total += 1;
+            group.places.push(decoded);
+        } else {
+            groups[key] = {
+                completed: completed ? 1 : 0,
+                total: 1,
+                places: [decoded],
+            };
+        }
+    }
+
+    return groups;
+}
+
 export function decodeBotwCompleteGuideRsc(raw: RscInput): BotwCompleteGuide {
     const rsc = parseRscMap(raw);
     const result = deepFindInRsc(rsc, (value) => {
@@ -101,5 +137,5 @@ export function decodeBotwCompleteGuideRsc(raw: RscInput): BotwCompleteGuide {
     });
 
     if (!result) throw new Error("Failed to decode BotwCompleteGuide");
-    return result;
+    return { ...result, places: decodeCompleteGuidePlaces(result.completeFlagType) };
 }

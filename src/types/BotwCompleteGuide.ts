@@ -1,3 +1,6 @@
+import type { BotwSaveDataPlace } from "../utils/SaveDataPlaces.js";
+import type { BotwSaveDataPlaceKey } from "../utils/SaveDataFlags.js";
+
 export type BotwCreatePorterSessionResponse =
     | BotwCreatePorterSessionSuccessResponse
     | BotwCreatePorterSessionErrorResponse;
@@ -15,6 +18,25 @@ export interface BotwCreatePorterSessionErrorResponse {
 
 export interface BotwCompleteGuide {
     completeFlagType: BotwCompleteGuideFlags;
+    /**
+     * Per-place completion decoded from `completeFlagType`, grouped by place
+     * subcategory. Each place carries its own completion state, so this is
+     * ready to render (labels, coordinates, done/not-done) without touching
+     * the raw flag bytes.
+     */
+    places: BotwCompleteGuidePlaces;
+}
+
+export type BotwCompleteGuidePlaces = Record<BotwSaveDataPlaceKey, BotwCompleteGuidePlaceGroup>;
+
+export interface BotwCompleteGuidePlaceGroup {
+    completed: number;
+    total: number;
+    places: BotwCompleteGuidePlace[];
+}
+
+export interface BotwCompleteGuidePlace extends BotwSaveDataPlace {
+    completed: boolean;
 }
 
 export interface BotwCompleteGuideFlags {

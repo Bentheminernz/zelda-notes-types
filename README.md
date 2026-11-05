@@ -18,13 +18,17 @@ const data = await fetch(`/totk/amiibo/${amiiboId}`, {
     method: 'POST',
     headers: {
         'Cookie': `a5_token=${a5_token}; lang=en-GB;`,
-        'next-action': LATEST_DEPLOYMENT.actions.getTotkAmiiboDetail.action,
-        'next-router-state-tree': LATEST_DEPLOYMENT.actions.getTotkAmiiboDetail.stateTree({ id: amiiboId }),
+        'next-action': LATEST_DEPLOYMENT.actions.getAmiiboAction.action,
+        'next-router-state-tree': LATEST_DEPLOYMENT.actions.getAmiiboAction.stateTree({ id: amiiboId }),
     },
     body: JSON.stringify(["1", amiiboId])
 });
 
 return decodeTotkAmiiboRsc(data).data;
 ```
+
+## AI Usage Disclosure
+I would like to disclose that I did use AI Models for assistance when writing parts of this library. Particulary the RSC decoding tools (not the per API decoders) and the SaveDataFlags helper utilities. 
+<br> The rest of this project was written by me :)
 
 This project is **not** affiliated with Nintendo
