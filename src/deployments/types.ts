@@ -35,6 +35,8 @@ export interface ZeldaNotesDeployment {
     acknowledgePorterSession: ZeldaNotesPorterSessionAction;
     /** /{game}/complete-guide */
     endPorterSession: ZeldaNotesPorterSessionAction;
+    /** /totk/album/import */
+    ootUploadScreenShots: ZeldaNotesDeploymentAction;
   }
 }
 
@@ -57,6 +59,6 @@ export interface ZeldaNotesDeploymentAction {
 /** A shared porter-session action routed to BotW (`0`) or TotK (`1`). */
 export interface ZeldaNotesPorterSessionAction {
     action: string;
-    stateTree: (gameId: '0' | '1') => string;
-    buildUrl: (gameId: '0' | '1', includeBaseURL?: boolean) => string;
+    stateTree: (gameId: '0' | '1' | '2') => string;
+    buildUrl: (gameId: '0' | '1' | '2', includeBaseURL?: boolean) => string;
 }

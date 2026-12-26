@@ -86,8 +86,8 @@ export function createAction(actionId: string, segments: PathSegment[]): ZeldaNo
 
 /** Creates an action shared by the BotW and TotK complete-guide routes. */
 export function createPorterSessionAction(actionId: string): ZeldaNotesPorterSessionAction {
-    const getRoute = (gameId: '0' | '1') => {
-        const game = gameId === '0' ? 'botw' : 'totk';
+    const getRoute = (gameId: '0' | '1' | '2') => {
+        const game = gameId === '0' ? 'botw' : gameId === '1' ? 'totk' : 'oot';
         return createRoute([game, 'complete-guide']);
     };
 

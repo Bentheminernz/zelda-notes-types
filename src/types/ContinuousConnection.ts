@@ -1,8 +1,10 @@
-enum GameId {
+export enum GameId {
   /** The Legend of Zelda: Breath of the Wild */
   botw = '0',
   /** The Legend of Zelda: Tears of the Kingdom */
-  totk = '1'
+  totk = '1',
+  /** The Legend of Zelda: Ocarina of Time */
+  oot = '2',
 }
 
 export type SerializedByteArray = Record<`${number}`, number>;
@@ -39,18 +41,29 @@ interface MapSyncPlayerInfoMessageBase {
 }
 
 export interface BotwMapSyncPlayerInfoMessage extends MapSyncPlayerInfoMessageBase {
-  gameId: '0';
+  gameId: GameId.botw;
   playerLayer?: never;
 }
 
 export interface TotkMapSyncPlayerInfoMessage extends MapSyncPlayerInfoMessageBase {
-  gameId: '1';
+  gameId: GameId.totk;
   playerLayer: TotkPlayerLayer;
+}
+
+export interface OotMapSyncPlayerInfoMessage extends MapSyncPlayerInfoMessageBase {
+  gameId: GameId.oot,
+  zoneId: string;
+  stageId: string;
+  researchActorExists: string;
+  isChild: boolean;
+  isStopped: boolean;
+  isIndoor: false;
 }
 
 export type MapSyncPlayerInfoMessage =
   | BotwMapSyncPlayerInfoMessage
-  | TotkMapSyncPlayerInfoMessage;
+  | TotkMapSyncPlayerInfoMessage
+  | OotMapSyncPlayerInfoMessage;
 
 interface MapSyncSaveDataFlagsMessageBase {
   messageType: 'update_save_data_flags';
@@ -70,12 +83,12 @@ interface MapSyncSaveDataFlagsMessageBase {
 }
 
 export interface BotwMapSyncSaveDataFlagsMessage extends MapSyncSaveDataFlagsMessageBase {
-  gameId: '0';
+  gameId: GameId.botw,
   pictureMemory: SerializedByteArray;
 }
 
 export interface TotkMapSyncSaveDataFlagsMessage extends MapSyncSaveDataFlagsMessageBase {
-  gameId: '1';
+  gameId: GameId.totk,
   korokCarry: SerializedByteArray;
   signboard: SerializedByteArray;
   cavemaster: SerializedByteArray;
@@ -108,7 +121,7 @@ export interface ConciergeVoiceInfoMessage {
   messageRequestId: string;
   needsAck: true;
   timestamp: string;
-  gameId: '0' | '1';
+  gameId: GameId.botw | GameId.totk;
   porterSessionId: string;
   gameSessionId: string;
   targetType: ConciergeTargetType;
@@ -123,7 +136,7 @@ export interface MemoryPlayMessage {
   messageRequestId: string;
   needsAck: false;
   timestamp: string;
-  gameId: '0' | '1';
+  gameId: GameId.botw | GameId.totk;
   porterSessionId: string;
   gameSessionId: string;
   memoryId: number;
@@ -135,7 +148,7 @@ export interface ConciergeCompleteMessage {
   messageRequestId: string;
   needsAck: false;
   timestamp: string;
-  gameId: '0' | '1';
+  gameId: GameId.botw | GameId.totk;
   porterSessionId: string;
   gameSessionId: string;
   targetType: ConciergeTargetType;
@@ -147,9 +160,21 @@ export interface MemoryStopMessage {
   messageRequestId: string;
   needsAck: false;
   timestamp: string;
-  gameId: '0' | '1';
+  gameId: GameId.botw | GameId.totk;
   porterSessionId: string;
   gameSessionId: string;
+}
+
+export interface GossipResearchStoneMessage {
+  messageType: 'gossip_research_stone_action';
+  messageRequestId: string;
+  needsAck: false; // check
+  timestamp: string;
+  gameId: GameId.oot;
+  porterSessionId: string;
+  gameSessionId: string;
+  stoneId: string;
+  actionId: string;
 }
 
 export type MapSyncMessage =
@@ -160,4 +185,5 @@ export type MapSyncMessage =
   | ConciergeVoiceInfoMessage
   | MemoryPlayMessage
   | ConciergeCompleteMessage
-  | MemoryStopMessage;
+  | MemoryStopMessage
+  | GossipResearchStoneMessage;

@@ -1,0 +1,206 @@
+[
+  {
+    "index": 0,
+    "locationId": "KokiriForest",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 1,
+    "locationId": "KakarikoVillage",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 2,
+    "locationId": "LonLonRanch",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 3,
+    "locationId": "Market",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 4,
+    "locationId": "GoronCity",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 5,
+    "locationId": "ZoraDomain",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 6,
+    "locationId": "GerudoFortress",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 7,
+    "locationId": "LostWood",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 8,
+    "locationId": "SacredForestMeadow",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 9,
+    "locationId": "HyruleField",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 10,
+    "locationId": "HyruleCastle",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 11,
+    "locationId": "Graveyard",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 12,
+    "locationId": "DeathMountainTrail",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 13,
+    "locationId": "DeathMountainCrater",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 14,
+    "locationId": "ZoraRiver",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 15,
+    "locationId": "ZoraFountain",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 16,
+    "locationId": "LakeHylia",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 17,
+    "locationId": "GerudoValley",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 18,
+    "locationId": "HountedWasteland",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 19,
+    "locationId": "DesertColossus",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 20,
+    "locationId": "GanonCastle",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 21,
+    "locationId": "EnemyMuseum",
+    "type": "Field",
+    "entranceFloor": null
+  },
+  {
+    "index": 22,
+    "locationId": "InsideTheDekuTree",
+    "type": "Dungeon",
+    "entranceFloor": "0"
+  },
+  {
+    "index": 23,
+    "locationId": "DodongoCavern",
+    "type": "Dungeon",
+    "entranceFloor": "0"
+  },
+  {
+    "index": 24,
+    "locationId": "InsideJabuJabuBelly",
+    "type": "Dungeon",
+    "entranceFloor": "0"
+  },
+  {
+    "index": 25,
+    "locationId": "ForestTemple",
+    "type": "Dungeon",
+    "entranceFloor": "0"
+  },
+  {
+    "index": 26,
+    "locationId": "FireTemple",
+    "type": "Dungeon",
+    "entranceFloor": "0"
+  },
+  {
+    "index": 27,
+    "locationId": "WaterTemple",
+    "type": "Dungeon",
+    "entranceFloor": "2"
+  },
+  {
+    "index": 28,
+    "locationId": "ShadowTemple",
+    "type": "Dungeon",
+    "entranceFloor": "-1"
+  },
+  {
+    "index": 29,
+    "locationId": "SpiritTemple",
+    "type": "Dungeon",
+    "entranceFloor": "0"
+  },
+  {
+    "index": 30,
+    "locationId": "BottomOfTheWell",
+    "type": "Dungeon",
+    "entranceFloor": "-1"
+  },
+  {
+    "index": 31,
+    "locationId": "IceCavern",
+    "type": "Dungeon",
+    "entranceFloor": "0"
+  },
+  {
+    "index": 32,
+    "locationId": "GerudoTrainingGround",
+    "type": "Dungeon",
+    "entranceFloor": "0"
+  },
+  {
+    "index": 33,
+    "locationId": "InsideGanonCastle",
+    "type": "Dungeon",
+    "entranceFloor": "0"
+  }
+]
