@@ -1,12 +1,20 @@
 # Zelda Notes Types
-TypeScript types for Zelda Notes, WIP
+TypeScript types and utilities for the Zelda Notes API, used by the Nintendo Switch 2 Zelda Notes companion service for **Breath of the Wild**, **Tears of the Kingdom**, and **Ocarina of Time**.
 
 ## Usage
-- Types for each query are exported from `zelda-notes-types/types` 
-- Functions for parsing the Next.js Server Components/Actions are exported from `zelda-notes-types/rsc`.
-- Headers for `next-router-state-tree` and `next-action` for each deployment are exported from `zelda-notes-types/deployments`
+Everything is exported from subpath entry points:
 
-Example for fetching a specific amiibo for The Legend of Zelda: Tears of the Kingdom
+- `zelda-notes-types/types` — types for API endpoints
+- `zelda-notes-types/rsc` — tools for parsing the nextjs Server Components/Action responses
+- `zelda-notes-types/deployments` — `next-action` and `next-router-state-tree` headers for each (known) deployment
+- `zelda-notes-types/utils` — helper utilities:
+    - **Coordinate to region** — circular regions for BotW (villages, stables, towers) and TotK (villages, stables, Skyview Towers, abandoned mines, sky archipelagos, surface/sky/depths layers)
+    - **OoT locations** — resolve a location from the map sync message's `stageId`/`zoneId`
+    - **Location names & images** — display names and Zelda Wiki image URLs for every (supported) BotW, TotK and OoT location
+    - **Save data flags** — decoding of serialized flag data and place progress calculation for BotW and TotK
+    - **Porter session IDs** — `createPorterSessionId()`
+
+### Example: fetching a TotK amiibo
 ```javascript
 import { decodeTotkAmiiboRsc } from 'zelda-notes-types/rsc';
 import type { TotkAmiibo } from 'zelda-notes-types/types';
@@ -27,8 +35,22 @@ const data = await fetch(`/totk/amiibo/${amiiboId}`, {
 return decodeTotkAmiiboRsc(data).data;
 ```
 
-## AI Usage Disclosure
-I would like to disclose that I did use AI Models for assistance when writing parts of this library. Particulary the RSC decoding tools (not the per API decoders) and the SaveDataFlags helper utilities. 
-<br> The rest of this project was written by me :)
+### Example: resolving a location from a map sync message
+```javascript
+import { getOotLocation, getOotLocationName, getOotLocationImage } from 'zelda-notes-types/utils';
 
-This project is **not** affiliated with Nintendo
+const location = getOotLocation(message.stageId, message.zoneId);
+
+if (location) {
+    getOotLocationName(location.locationId);
+    getOotLocationImage(location.locationId);
+}
+```
+
+## AI Usage Disclosure
+  I would like to disclose that I did use LLMs for assistance when writing **parts** of this library. Particularly the RSC decoding tools (not the per API decoders), and the SaveDataFlags helper utilities.
+<br>The rest of this project was written by me :)
+
+This project is **not** affilated with Nintendo
+
+**Note**: The Zelda Notes API is intentionally undocumented, please look into and understand how Zelda Notes works. You should look into how requests are made within the web app and match the behaviour of Nintendo's official products. I will not provide assistance with building requests for these endpoints.
