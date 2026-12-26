@@ -54,6 +54,7 @@ export interface OotMapSyncPlayerInfoMessage extends MapSyncPlayerInfoMessageBas
   gameId: GameId.oot,
   zoneId: string;
   stageId: string;
+  playerLayer?: never;
   researchActorExists: string;
   isChild: boolean;
   isStopped: boolean;
