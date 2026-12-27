@@ -1,6 +1,6 @@
 {
   "name": "zelda-notes-types",
-  "version": "1.0.0",
+  "version": "0.1.1",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "scripts": {
@@ -29,10 +29,15 @@
       "default": "./dist/utils/index.js"
     }
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "keywords": ["zelda", "nintendo"],
+  "author": "Ben Lawrence <ben@benlawrence.nz",
+  "license": "MIT",
+  "description": "TypeScript types and utils for Zelda Notes",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bentheminernz/zelda-notes-types.git"
+  },
+  "files": ["dist"],
   "devDependencies": {
     "@types/node": "^25.9.1",
     "ts-node": "^10.9.2",

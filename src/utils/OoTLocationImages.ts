@@ -22,7 +22,7 @@ const OOT_LOCATION_IMAGES = {
     GerudoValley: "https://cdn.wikimg.net/en/zeldawiki/images/f/ff/OoTNS2_Gerudo_Valley.png",
     HountedWasteland: "https://cdn.wikimg.net/en/zeldawiki/images/6/68/OoTNS2_Mirage_Desert.png",
     DesertColossus: "https://cdn.wikimg.net/en/zeldawiki/images/d/db/OoTNS2_Evil_Desert_Colossus.png",
-    GanonCastle: "https://cdn.wikimg.net/en/zeldawiki/images/8/8a/OoT3D_Ganon%27s_Castle.png",
+    GanonCastle: "https://cdn.wikimg.net/en/zeldawiki/images/c/cc/OoTNS2_Ganondorf%27s_Castle.png",
     EnemyMuseum: "https://cdn.wikimg.net/en/zeldawiki/images/e/eb/OoTNS2_Hall_of_Fallen_Foes.png",
     InsideTheDekuTree: "https://cdn.wikimg.net/en/zeldawiki/images/0/00/OoTNS2_Inside_the_Deku_Tree.png",
     DodongoCavern: "https://cdn.wikimg.net/en/zeldawiki/images/a/aa/OoTNS2_Dodongo_Cavern.png",
